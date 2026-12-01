@@ -1846,3 +1846,297 @@
     font-weight: 700;
     text-decoration: underline;
 }
+
+
+/* ==================================================
+   Pasos del proceso (tarjetas numeradas, texto centrado)
+   y aviso "continúa abajo" con flecha animada
+================================================== */
+
+.mc-c09__encabezado {
+    grid-template-columns: 1fr;
+    margin-bottom: 24px;
+}
+
+.mc-c09__pasos {
+    position: relative;
+    gap: 18px;
+    margin: 0 0 28px;
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+}
+
+.mc-c09__pasos > li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 104px;
+    padding: 18px 16px;
+    border: 1px solid var(--tm-dbe6ee, #DBE6EE);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(11, 37, 69, .06);
+    color: var(--tema-oscuro, #0B2545);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.mc-c09__pasos > li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(11, 37, 69, .12);
+}
+
+/* El primer paso es el que toca ahora: tarjeta oscura */
+.mc-c09__pasos > li:first-child {
+    border-color: var(--tema-oscuro, #0B2545);
+    background: var(--tema-oscuro, #0B2545);
+    color: var(--tema-sobre-oscuro, #fff);
+}
+
+/* Conector entre tarjetas */
+.mc-c09__pasos > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -18px;
+    width: 18px;
+    border-top: 2px dashed var(--tema-accion, #F2841F);
+}
+
+.mc-c09__paso-num {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--tema-accion, #F2841F);
+    color: var(--tema-sobre-accion, #0B2545);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+/* Aviso "Si todo es correcto…" */
+.mc-c09__pedido-detalle .mc-c09__pedido-nota {
+    gap: 14px;
+    margin-top: 6px;
+    padding: 14px 18px;
+    border: 1px solid var(--tm-d3e6f8, #D3E6F8);
+    border-left: 4px solid var(--tema-accion, #F2841F);
+    border-radius: 12px;
+    background: var(--tema-fondo-alt, #EEF5FC);
+    color: var(--tema-oscuro, #0B2545);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: background .2s ease, box-shadow .2s ease;
+}
+
+.mc-c09__pedido-detalle .mc-c09__pedido-nota:hover {
+    box-shadow: 0 8px 20px rgba(11, 37, 69, .08);
+}
+
+.mc-c09__pedido-nota strong {
+    display: block;
+    color: var(--tema-principal-claro, #0A64AE);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mc-c09__pedido-nota > .mc-c09__pedido-flecha {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--tema-accion, #F2841F);
+    color: var(--tema-sobre-accion, #0B2545);
+    font-size: inherit;
+    animation: mc-c09-baja 1.6s ease-in-out infinite;
+}
+
+@keyframes mc-c09-baja {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mc-c09__pedido-nota > .mc-c09__pedido-flecha { animation: none; }
+}
+
+@media (max-width: 760px) {
+    .mc-c09__pasos { gap: 8px; }
+    .mc-c09__pasos > li { min-height: 88px; padding: 12px 8px; font-size: 11.5px; gap: 8px; }
+    .mc-c09__pasos > li:not(:last-child)::after { right: -8px; width: 8px; }
+    .mc-c09__paso-num { width: 30px; height: 30px; font-size: 13px; }
+}
+
+#mc-c09-pago {
+    scroll-margin-top: 170px;
+}
+
+/* Aviso "Continúa abajo": sin tarjeta, con la tipografía de los títulos */
+.mc-c09__pedido-detalle .mc-c09__pedido-nota {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 18px;
+    padding: 18px 4px 0;
+    border: 0;
+    border-top: 1px solid var(--tm-dbe6ee, #DBE6EE);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--tema-oscuro, #0B2545);
+    text-decoration: none;
+}
+
+.mc-c09__pedido-detalle .mc-c09__pedido-nota:hover {
+    box-shadow: none;
+}
+
+.mc-c09__pedido-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mc-c09__pedido-titulo {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(22px, 2vw, 27px);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--tema-oscuro, #0B2545);
+}
+
+.mc-c09__pedido-titulo em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--tema-secundario, #C2560E);
+}
+
+.mc-c09__pedido-sub {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--c09-texto);
+}
+
+.mc-c09__pedido-nota > .mc-c09__pedido-flecha {
+    display: block;
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    margin-right: 10px;
+    border-radius: 0;
+    background: none;
+    color: var(--tema-accion, #F2841F);
+    animation: mc-c09-baja 1.8s ease-in-out infinite;
+}
+
+.mc-c09__pedido-nota:hover .mc-c09__pedido-titulo em {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+}
+
+@keyframes mc-c09-baja {
+    0%, 100% { transform: translateY(-3px); opacity: .75; }
+    50% { transform: translateY(6px); opacity: 1; }
+}
+
+@media (max-width: 760px) {
+    .mc-c09__pedido-titulo { font-size: 20px; }
+}
+
+/* Flecha "continúa abajo": círculo con dos chevrones que bajan en cascada */
+.mc-c09__pedido-nota > .mc-c09__pedido-flecha {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    width: 68px;
+    height: 68px;
+    margin-right: 6px;
+    border: 1.5px solid var(--tema-accion, #F2841F);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--tema-accion, #F2841F);
+    box-shadow: 0 10px 24px rgba(242, 132, 31, .18);
+    animation: none;
+    transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+
+/* Onda que se expande alrededor del círculo */
+.mc-c09__pedido-nota > .mc-c09__pedido-flecha::before {
+    content: "";
+    position: absolute;
+    inset: -1.5px;
+    border: 1.5px solid var(--tema-accion, #F2841F);
+    border-radius: 50%;
+    animation: mc-c09-onda 2s ease-out infinite;
+}
+
+.mc-c09__chevron {
+    display: block;
+    margin-top: -3px;
+    animation: mc-c09-cascada 1.6s ease-in-out infinite;
+}
+
+.mc-c09__chevron + .mc-c09__chevron {
+    animation-delay: .2s;
+}
+
+.mc-c09__pedido-nota:hover > .mc-c09__pedido-flecha {
+    background: var(--tema-accion, #F2841F);
+    color: var(--tema-sobre-accion, #0B2545);
+    transform: translateY(3px);
+}
+
+@keyframes mc-c09-cascada {
+    0% { opacity: 0; transform: translateY(-8px); }
+    45% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes mc-c09-onda {
+    0% { opacity: .55; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mc-c09__chevron,
+    .mc-c09__pedido-nota > .mc-c09__pedido-flecha::before { animation: none; }
+}
+
+@media (max-width: 760px) {
+    .mc-c09__pedido-nota > .mc-c09__pedido-flecha { width: 54px; height: 54px; }
+}
+
+/* Flecha siempre naranja, una sola y fija en el centro; solo la onda se anima */
+.mc-c09__pedido-nota > .mc-c09__pedido-flecha,
+.mc-c09__pedido-nota:hover > .mc-c09__pedido-flecha {
+    border-color: var(--tema-accion, #F2841F);
+    background: var(--tema-accion, #F2841F);
+    color: var(--tema-sobre-accion, #0B2545);
+    box-shadow: 0 10px 26px rgba(242, 132, 31, .35);
+}
+
+.mc-c09__pedido-nota:hover > .mc-c09__pedido-flecha {
+    background: var(--tema-accion-hover, #E06F0C);
+    transform: scale(1.05);
+}
+
+.mc-c09__chevron {
+    margin: 0;
+    animation: none;
+}

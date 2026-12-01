@@ -1090,3 +1090,21 @@
     }
 
 }
+
+
+/* Sello con el logotipo de Mil Cumbres */
+.mc-acuse-comprobante__sello {
+    width: 120px;
+    height: 120px;
+    padding: 16px;
+    border: 1px dashed var(--tm-d3e6f8, #C9DAEA);
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(11, 37, 69, .06);
+}
+
+.mc-acuse-comprobante__sello img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}

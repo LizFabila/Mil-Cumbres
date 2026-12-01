@@ -203,10 +203,15 @@
                         @endforeach
                     </ul>
 
-                    <p class="mc-c09__pedido-nota">
-                        <span aria-hidden="true">↓</span>
-                        Si todo es correcto, continúa con los datos bancarios y sube tu comprobante.
-                    </p>
+                    <a href="#mc-c09-pago" class="mc-c09__pedido-nota">
+                        <span class="mc-c09__pedido-texto">
+                            <span class="mc-c09__pedido-titulo">¿Todo correcto? <em>Continúa abajo.</em></span>
+                            <span class="mc-c09__pedido-sub">Encontrarás los datos bancarios y el espacio para subir tu comprobante.</span>
+                        </span>
+                        <span class="mc-c09__pedido-flecha" aria-hidden="true">
+                            <svg class="mc-c09__chevron" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>
+                        </span>
+                    </a>
 
                 </div>
 
@@ -217,14 +222,9 @@
             {{-- 03 · SECCIÓN DE PAGO --}}
             {{-- ====================================== --}}
 
-            <div class="mc-c09__encabezado">
+            <div class="mc-c09__encabezado" id="mc-c09-pago">
 
                 <div>
-
-                    <span class="mc-c09__etiqueta">
-                        <span class="mc-c09__linea"></span>
-                        PROCESO DE REGISTRO
-                    </span>
 
                     <h2>
                         Completa tu
@@ -232,12 +232,6 @@
                     </h2>
 
                 </div>
-
-                <p>
-                    El registro se realiza en dos pasos:
-                    transferencia bancaria y envío del
-                    comprobante para su revisión.
-                </p>
 
             </div>
 
@@ -318,21 +312,24 @@
 
             @else
 
-                <div class="mc-c09__pasos">
+                <ol class="mc-c09__pasos">
 
-                    <span>
+                    <li>
+                        <span class="mc-c09__paso-num" aria-hidden="true">1</span>
                         Realiza tu transferencia
-                    </span>
+                    </li>
 
-                    <span>
+                    <li>
+                        <span class="mc-c09__paso-num" aria-hidden="true">2</span>
                         Sube el comprobante
-                    </span>
+                    </li>
 
-                    <span>
+                    <li>
+                        <span class="mc-c09__paso-num" aria-hidden="true">3</span>
                         Espera la revisión
-                    </span>
+                    </li>
 
-                </div>
+                </ol>
 
 
                 <div class="mc-c09__grid">
@@ -495,22 +492,10 @@
 
                         <div class="mc-c09__comprobante-header">
 
-                            <span class="mc-c09__etiqueta">
-                                <span class="mc-c09__linea"></span>
-                                REGISTRO DE PAGO
-                            </span>
-
                             <h3>
                                 Adjunta tu
                                 <em>comprobante.</em>
                             </h3>
-
-                            <p>
-                                Después de realizar la transferencia,
-                                proporciona la referencia bancaria
-                                y adjunta el comprobante
-                                correspondiente.
-                            </p>
 
                         </div>
 

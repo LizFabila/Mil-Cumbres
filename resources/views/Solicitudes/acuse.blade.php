@@ -146,7 +146,8 @@
                     </div>
 
                     <span class="mc-acuse-comprobante__sello">
-                        MIL CUMBRES
+                        <img src="{{ asset('img/logo-mil-cumbres.png') }}"
+                             alt="Mil Cumbres · Turismo Regenerativo">
                     </span>
 
                 </div>
