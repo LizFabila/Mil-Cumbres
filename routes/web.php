@@ -126,6 +126,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/apariencia', [Admin\AparienciaController::class, 'edit'])->name('apariencia.edit');          // A12
     Route::put('/apariencia', [Admin\AparienciaController::class, 'update'])->name('apariencia.update');
 
+    Route::get('/servicios-inicio', [Admin\ServicioInicioController::class, 'index'])->name('servicios.index');   // Imagen de las tarjetas de Servicios
+    Route::put('/servicios-inicio/{servicio}', [Admin\ServicioInicioController::class, 'update'])->name('servicios.update');
+
     Route::get('/opiniones', [Admin\CalificacionController::class, 'index'])->name('calificaciones.index');       // A11
     Route::patch('/opiniones/{calificacion}/estado', [Admin\CalificacionController::class, 'estado'])->name('calificaciones.estado');
     Route::patch('/opiniones/{calificacion}/respuesta', [Admin\CalificacionController::class, 'respuesta'])->name('calificaciones.respuesta');

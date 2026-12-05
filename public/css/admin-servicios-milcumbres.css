@@ -1,0 +1,136 @@
+/* Admin · Servicios de inicio (imagen de cada tarjeta) */
+
+.mc-svi {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 8px 4px 40px;
+}
+
+.mc-svi__eyebrow {
+    display: block;
+    color: var(--tema-principal, #176954);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.mc-svi__cabecera h1 {
+    margin: 6px 0 8px;
+    font-size: 1.9rem;
+    line-height: 1.15;
+}
+
+.mc-svi__cabecera h1 em {
+    color: var(--tema-secundario, #2F6690);
+    font-style: italic;
+}
+
+.mc-svi__cabecera p {
+    max-width: 680px;
+    margin: 0 0 24px;
+    color: #5F716B;
+    line-height: 1.6;
+}
+
+.mc-svi__aviso {
+    margin: 0 0 18px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.mc-svi__aviso--ok {
+    background: #E7F4EC;
+    color: #14553F;
+}
+
+.mc-svi__aviso--error {
+    background: #FBE9E7;
+    color: #9B2A1D;
+}
+
+.mc-svi__lista {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mc-svi__item {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+    padding: 16px;
+    border: 1px solid #E3E8E5;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.mc-svi__vista {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #14302A;
+}
+
+.mc-svi__vista img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mc-svi__datos h2 {
+    margin: 0 0 4px;
+    font-size: 1.15rem;
+}
+
+.mc-svi__estado {
+    margin: 0 0 12px;
+    color: #5F716B;
+    font-size: .9rem;
+}
+
+.mc-svi__form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.mc-svi__form label {
+    flex: 1 1 100%;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.mc-svi__boton,
+.mc-svi__secundario {
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mc-svi__boton {
+    background: var(--tema-principal, #176954);
+    color: #fff;
+}
+
+.mc-svi__secundario {
+    margin-top: 10px;
+    background: transparent;
+    color: var(--tema-secundario, #2F6690);
+    text-decoration: underline;
+    padding-left: 0;
+}
+
+@media (max-width: 640px) {
+    .mc-svi__item {
+        grid-template-columns: 110px minmax(0, 1fr);
+    }
+}
