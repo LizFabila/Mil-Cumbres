@@ -25,84 +25,45 @@
         </div>
     </div>
 
-    {{-- INDICADORES --}}
-    <div class="mc-a11__kpis">
-        <div class="mc-a11__kpi">
-            <span>Promedio</span>
-            <strong>{{ $metricas['promedio'] !== null ? number_format($metricas['promedio'], 1).' ★' : '—' }}</strong>
-            <small>{{ $metricas['total'] }} {{ $metricas['total'] === 1 ? 'calificación' : 'calificaciones' }}</small>
-        </div>
-        <div class="mc-a11__kpi">
-            <span>CSAT</span>
-            <strong>{{ $metricas['csat'] !== null ? $metricas['csat'].'%' : '—' }}</strong>
-            <small>Calificaciones de 4 y 5 estrellas</small>
-        </div>
-        <div class="mc-a11__kpi">
-            <span>NPS</span>
-            <strong>{{ $metricas['nps'] !== null ? ($metricas['nps'] > 0 ? '+' : '').$metricas['nps'] : '—' }}</strong>
-            <small>
-                @if ($metricas['nps'] !== null)
-                    {{ $metricas['promotores'] }}% promotores · {{ $metricas['detractores'] }}% detractores
-                @else
-                    Sin respuestas de recomendación
-                @endif
-            </small>
-        </div>
-        <a @class(['mc-a11__kpi', 'mc-a11__kpi--alerta' => $porAtender > 0])
-           href="{{ route('admin.calificaciones.index', ['estado' => 'atencion']) }}">
-            <span>Por atender</span>
-            <strong>{{ $porAtender }}</strong>
-            <small>2 estrellas o menos sin respuesta</small>
-        </a>
-    </div>
-
-    {{-- ENLACE Y CÓDIGO QR PARA RESEÑAS --}}
+    {{-- ACCESOS: enlace y QR para reseñas --}}
     @php
         $urlResenas = route('resenas.index');
         $urlLocal = str_contains($urlResenas, 'localhost') || str_contains($urlResenas, '127.0.0.1');
     @endphp
-    <section class="mc-a11__enlace" aria-labelledby="enlace-resenas-titulo">
-        <div class="mc-a11__enlace-texto">
-            <h2 id="enlace-resenas-titulo">Enlace y código QR para reseñas</h2>
-            <p>
-                Compártelo o imprímelo. Solo pueden reseñar las personas que tienen una reservación
-                cuya fecha ya pasó; al entrar sin reservación verán un aviso.
-            </p>
-
-            <div class="mc-a11__enlace-caja">
-                <input type="text" id="enlace-resenas" value="{{ $urlResenas }}" readonly aria-label="Enlace para reseñas">
-                <button type="button" class="mc-a11__enlace-copiar" data-copiar="enlace-resenas">Copiar enlace</button>
-            </div>
-
-            @if ($urlLocal)
-                <p class="mc-a11__enlace-aviso">
-                    Este enlace apunta a <strong>localhost</strong>, así que el QR no funcionará desde un celular.
-                    Antes de imprimirlo, pon el dominio público en <code>APP_URL</code> del servidor.
-                </p>
-            @endif
-        </div>
-
-        <div class="mc-a11__enlace-qr">
-            <img src="{{ route('admin.calificaciones.qr') }}"
-                 alt="Código QR que apunta a {{ $urlResenas }}"
-                 width="180" height="180">
-            <a href="{{ route('admin.calificaciones.qr', ['descargar' => 1]) }}">Descargar PNG para imprimir</a>
-        </div>
-    </section>
+    <div class="mc-a11__accesos">
+        <button type="button" class="mc-a11__acceso" data-copiar-url="{{ $urlResenas }}"
+                title="Copiar enlace: {{ $urlResenas }}" aria-label="Copiar enlace para reseñas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>Enlace</span>
+        </button>
+        <a class="mc-a11__acceso" href="{{ route('admin.calificaciones.qr') }}" target="_blank" rel="noopener"
+           title="Abrir código QR para imprimir" aria-label="Abrir código QR para reseñas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>QR</span>
+        </a>
+        @if ($urlLocal)
+            <span class="mc-a11__acceso-aviso">Enlace en localhost: pon el dominio público en APP_URL antes de imprimir.</span>
+        @endif
+    </div>
 
     @push('scripts')
         <script>
-            document.querySelectorAll('[data-copiar]').forEach(function (boton) {
+            document.querySelectorAll('[data-copiar-url]').forEach(function (boton) {
                 boton.addEventListener('click', function () {
-                    var campo = document.getElementById(boton.dataset.copiar);
-                    campo.select();
+                    var etiqueta = boton.querySelector('span');
+                    var original = etiqueta.textContent;
                     if (navigator.clipboard) {
-                        navigator.clipboard.writeText(campo.value);
+                        navigator.clipboard.writeText(boton.dataset.copiarUrl);
                     } else {
+                        var area = document.createElement('textarea');
+                        area.value = boton.dataset.copiarUrl;
+                        document.body.appendChild(area);
+                        area.select();
                         document.execCommand('copy');
+                        area.remove();
                     }
-                    boton.textContent = '¡Copiado!';
-                    setTimeout(function () { boton.textContent = 'Copiar enlace'; }, 2000);
+                    etiqueta.textContent = 'Copiado';
+                    setTimeout(function () { etiqueta.textContent = original; }, 1500);
                 });
             });
         </script>

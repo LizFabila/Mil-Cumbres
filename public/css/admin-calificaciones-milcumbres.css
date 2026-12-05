@@ -329,94 +329,46 @@ a.mc-a11__kpi:hover {
     }
 }
 
-/* Enlace y código QR para reseñas */
-.mc-a11__enlace {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 24px;
-    align-items: center;
-    padding: 22px 24px;
-    background: #fff;
-    border: 1px solid var(--a11-borde);
-    border-radius: 14px;
-}
-
-.mc-a11__enlace h2 {
-    margin: 0 0 6px;
-    font-size: 1.1rem;
-    color: var(--a11-verde);
-}
-
-.mc-a11__enlace p {
-    margin: 0 0 14px;
-    color: var(--a11-texto);
-    font-size: .92rem;
-    line-height: 1.5;
-}
-
-.mc-a11__enlace-caja {
+/* Accesos compactos: Enlace y QR para reseñas */
+.mc-a11__accesos {
     display: flex;
-    gap: 8px;
     flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
 }
 
-.mc-a11__enlace-caja input {
-    flex: 1 1 280px;
-    min-width: 0;
-    padding: 10px 12px;
+.mc-a11__acceso {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
     border: 1px solid var(--a11-borde);
-    border-radius: 8px;
-    background: #F7FAF6;
+    border-radius: 999px;
+    background: #fff;
     color: var(--a11-verde);
-    font: inherit;
-}
-
-.mc-a11__enlace-copiar {
-    padding: 10px 16px;
-    border: 0;
-    border-radius: 8px;
-    background: var(--a11-verde-2);
-    color: #fff;
     font: inherit;
     font-weight: 600;
+    text-decoration: none;
     cursor: pointer;
 }
 
-.mc-a11__enlace-aviso {
-    margin-top: 12px !important;
-    padding: 10px 12px;
-    background: var(--a11-ambar-bg);
-    border-radius: 8px;
-    color: #7A5210 !important;
-}
-
-.mc-a11__enlace-qr {
-    display: grid;
-    justify-items: center;
-    gap: 8px;
-}
-
-.mc-a11__enlace-qr img {
-    width: 180px;
-    height: 180px;
-    border: 1px solid var(--a11-borde);
-    border-radius: 10px;
-    background: #fff;
-}
-
-.mc-a11__enlace-qr a {
+.mc-a11__acceso:hover {
+    border-color: var(--a11-verde-2);
     color: var(--a11-verde-2);
-    font-size: .9rem;
-    font-weight: 600;
 }
 
-@media (max-width: 720px) {
-    .mc-a11__enlace {
-        grid-template-columns: 1fr;
-        justify-items: stretch;
-    }
+.mc-a11__acceso svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
 
-    .mc-a11__enlace-qr {
-        justify-self: center;
-    }
+.mc-a11__acceso-aviso {
+    width: 100%;
+    color: #7A5210;
+    font-size: .85rem;
 }

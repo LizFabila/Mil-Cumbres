@@ -108,33 +108,6 @@ class CalificacionController extends Controller
         ]);
     }
 
-    /**
-     * Vista previa del formulario (solo en entorno local), sin reglas de
-     * elegibilidad y sin guardar. Usa la experiencia más reciente del usuario.
-     */
-    public function vistaPrevia(Request $request): View
-    {
-        abort_unless(app()->environment('local'), 404);
-
-        $asignacion = AsignaExperiencia::whereHas('solicitud', fn ($q) => $q->where('id_persona', $request->user()->id_persona))
-            ->latest('id_asigna_exp')
-            ->first()
-            ?? AsignaExperiencia::latest('id_asigna_exp')->firstOrFail();
-
-        $asignacion->loadMissing(['solicitud', 'experiencia']);
-
-        return view('Calificaciones.create', [
-            'asignacion' => $asignacion,
-            'experiencia' => $asignacion->experiencia,
-            'solicitud' => $asignacion->solicitud,
-            'calificacion' => null,
-            'aspectos' => AspectoCalificacion::ordenados()->get(),
-            'puntuaciones' => [],
-            'estrellasIniciales' => null,
-            'vistaPrevia' => true,
-        ]);
-    }
-
     /** Guarda la calificación nueva o los cambios. */
     public function store(Request $request, AsignaExperiencia $asignacion): RedirectResponse
     {
