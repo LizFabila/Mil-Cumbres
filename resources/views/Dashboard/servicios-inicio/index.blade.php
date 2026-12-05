@@ -25,6 +25,12 @@
         <p class="mc-svi__aviso mc-svi__aviso--error" role="alert">{{ $errors->first() }}</p>
     @endif
 
+    @if ($sinTabla)
+        <p class="mc-svi__aviso mc-svi__aviso--error" role="alert">
+            Falta crear la tabla de servicios. Corre <code>php artisan migrate</code> en la carpeta del proyecto y recarga esta página.
+        </p>
+    @endif
+
     <ul class="mc-svi__lista">
         @foreach ($servicios as $servicio)
             <li class="mc-svi__item">

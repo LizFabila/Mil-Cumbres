@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\ServicioInicio;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -14,9 +15,16 @@ class ServicioInicioController extends Controller
     /** Servicios de inicio: imagen de cada tarjeta de «Servicios» */
     public function index(): View
     {
-        return view('Dashboard.servicios-inicio.index', [
-            'servicios' => ServicioInicio::query()->orderBy('orden')->get(),
-        ]);
+        // Si falta correr la migración, la página avisa en lugar de fallar.
+        try {
+            $servicios = ServicioInicio::query()->orderBy('orden')->get();
+            $sinTabla = false;
+        } catch (QueryException) {
+            $servicios = collect();
+            $sinTabla = true;
+        }
+
+        return view('Dashboard.servicios-inicio.index', compact('servicios', 'sinTabla'));
     }
 
     /** Sube una imagen nueva o, con «restablecer», vuelve a la imagen por defecto. */

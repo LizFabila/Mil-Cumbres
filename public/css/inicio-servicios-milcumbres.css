@@ -177,26 +177,22 @@
     color: var(--verde-bosque, var(--tema-oscuro, #143D36));
 }
 
-.ini2-servicio__volver {
-    align-self: flex-start;
-    margin-top: auto;
-    padding: 7px 16px;
-    border: 1.5px solid var(--c);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--verde-bosque, var(--tema-oscuro, #143D36));
-    font: inherit;
-    font-size: .85rem;
+/* El texto del panel aparece después de que empieza el desplazamiento. */
+/* Pista al pie del panel: otro clic regresa a la imagen. */
+.ini2-servicio.is-abierta .ini2-servicio__info {
     cursor: pointer;
 }
 
-.ini2-servicio__volver:hover,
-.ini2-servicio__volver:focus-visible {
-    background: var(--c);
-    color: #fff;
+.ini2-servicio__info::after {
+    content: "Toca para volver";
+    margin-top: auto;
+    padding-top: 6px;
+    color: var(--gris-texto, #5F716B);
+    font-size: .75rem;
+    letter-spacing: .4px;
+    opacity: .75;
 }
 
-/* El texto del panel aparece después de que empieza el desplazamiento. */
 .ini2-servicio__info > * {
     opacity: 0;
     transform: translateY(10px);

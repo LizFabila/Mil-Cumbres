@@ -1,6 +1,7 @@
 // Inicio · Servicios: al tocar una tarjeta, esta se desliza a la izquierda y aparece su
-// información a la derecha. Solo una tarjeta queda abierta a la vez.
-// Teclado: Enter o Espacio abren; Escape o «Volver» cierran y devuelven el foco.
+// información a la derecha. Otro clic en la información regresa a la imagen.
+// Solo una tarjeta queda abierta a la vez.
+// Teclado: Enter o Espacio abren; Escape cierra y devuelve el foco.
 (function () {
     const tarjetas = Array.from(document.querySelectorAll('[data-servicio]'));
     if (!tarjetas.length) return;
@@ -45,7 +46,7 @@
             abrir(tarjeta);
         });
 
-        tarjeta.querySelector('[data-servicio-volver]').addEventListener('click', function () {
+        info.addEventListener('click', function () {
             cerrar(tarjeta, true);
         });
     });

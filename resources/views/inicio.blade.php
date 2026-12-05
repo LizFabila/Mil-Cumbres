@@ -228,7 +228,6 @@
                                     <h3 class="ini2-servicio__nombre" tabindex="-1">{{ $servicio->nombre }}</h3>
                                     <p class="ini2-servicio__texto">{{ $servicio->texto }}</p>
                                     <p class="ini2-servicio__detalle">{{ $servicio->detalle }}</p>
-                                    <button type="button" class="ini2-servicio__volver" data-servicio-volver>&larr; Volver</button>
                                 </div>
                             </div>
                         </div>
