@@ -67,6 +67,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/consultoria/solicitar', [ConsultoriaController::class, 'store'])->name('consultoria.store');
     Route::get('/consultoria/{consultoria}/acuse', [ConsultoriaController::class, 'acuse'])->name('consultoria.acuse'); // C12
 
+    // Enlace público para reseñar (código QR). Pide sesión porque solo reseñan quienes reservaron.
+    Route::get('/resenas', [CalificacionController::class, 'resenas'])->name('resenas.index');
+
     // Solo en entorno local: ver el formulario sin reglas y sin guardar.
     Route::get('/calificar/vista-previa', [CalificacionController::class, 'vistaPrevia'])->name('calificaciones.vista-previa');
     Route::get('/calificar/{asignacion}', [CalificacionController::class, 'create'])
@@ -131,6 +134,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::put('/servicios-inicio/{servicio}/textos', [Admin\ServicioInicioController::class, 'textos'])->name('servicios.textos');
 
     Route::get('/opiniones', [Admin\CalificacionController::class, 'index'])->name('calificaciones.index');       // A11
+    Route::get('/opiniones/qr', [Admin\CalificacionController::class, 'qr'])->name('calificaciones.qr');         // QR del enlace de reseñas
     Route::patch('/opiniones/{calificacion}/estado', [Admin\CalificacionController::class, 'estado'])->name('calificaciones.estado');
     Route::patch('/opiniones/{calificacion}/respuesta', [Admin\CalificacionController::class, 'respuesta'])->name('calificaciones.respuesta');
 });

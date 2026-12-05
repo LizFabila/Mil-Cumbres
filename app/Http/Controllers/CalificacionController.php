@@ -14,6 +14,75 @@ use Illuminate\View\View;
 /** C16 · Calificar una experiencia vivida. */
 class CalificacionController extends Controller
 {
+    /**
+     * Enlace público para reseñar (el que va en el código QR).
+     * Solo muestra las experiencias que la persona reservó; la regla de fondo
+     * (fecha pasada, solicitud completada y plazo abierto) vive en AsignaExperiencia::puedeCalificarse().
+     */
+    public function resenas(Request $request): View
+    {
+        $usuario = $request->user();
+
+        $calificadas = Calificacion::where('id_persona', $usuario->id_persona)
+            ->get()
+            ->keyBy('id_asigna_exp');
+
+        $items = $usuario->solicitudes()
+            ->with('experiencias')
+            ->latest()
+            ->get()
+            ->flatMap(function ($solicitud) use ($calificadas) {
+                return $solicitud->experiencias->map(function ($exp) use ($solicitud, $calificadas) {
+                    $asignacion = $exp->pivot;
+                    $asignacion->setRelation('solicitud', $solicitud);
+                    $calificacion = $calificadas->get($asignacion->id_asigna_exp);
+
+                    return [
+                        'experiencia' => $exp,
+                        'asignacion' => $asignacion,
+                        'calificacion' => $calificacion,
+                        'situacion' => $this->situacion($asignacion, $calificacion),
+                    ];
+                });
+            })
+            ->sortBy(fn ($item) => $item['asignacion']->fechaExperiencia()?->timestamp ?? 0)
+            ->values();
+
+        return view('Calificaciones.resenas', [
+            'porCalificar' => $items->where('situacion', 'por_calificar')->values(),
+            'hechas' => $items->where('situacion', 'hecha')->values(),
+            'proximas' => $items->where('situacion', 'proxima')->values(),
+            'enEspera' => $items->where('situacion', 'en_espera')->values(),
+        ]);
+    }
+
+    /** En qué punto está una reservación para efectos de la reseña. */
+    private function situacion(AsignaExperiencia $asignacion, ?Calificacion $calificacion): string
+    {
+        if ($calificacion) {
+            return 'hecha';
+        }
+
+        if ($asignacion->solicitud?->estado === 'cancelada') {
+            return 'cancelada';
+        }
+
+        if ($asignacion->puedeCalificarse()) {
+            return 'por_calificar';
+        }
+
+        if ($asignacion->fechaExperiencia()?->isFuture()) {
+            return 'proxima';
+        }
+
+        // Ya pasó la fecha pero Mil Cumbres aún no marca la reservación como completada.
+        if ($asignacion->solicitud?->estado !== 'completada') {
+            return 'en_espera';
+        }
+
+        return 'vencida';
+    }
+
     /** Formulario (alta o edición dentro del plazo). */
     public function create(Request $request, AsignaExperiencia $asignacion): View|RedirectResponse
     {

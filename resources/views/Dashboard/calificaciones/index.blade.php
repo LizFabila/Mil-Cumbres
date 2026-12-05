@@ -56,6 +56,58 @@
         </a>
     </div>
 
+    {{-- ENLACE Y CÓDIGO QR PARA RESEÑAS --}}
+    @php
+        $urlResenas = route('resenas.index');
+        $urlLocal = str_contains($urlResenas, 'localhost') || str_contains($urlResenas, '127.0.0.1');
+    @endphp
+    <section class="mc-a11__enlace" aria-labelledby="enlace-resenas-titulo">
+        <div class="mc-a11__enlace-texto">
+            <h2 id="enlace-resenas-titulo">Enlace y código QR para reseñas</h2>
+            <p>
+                Compártelo o imprímelo. Solo pueden reseñar las personas que tienen una reservación
+                cuya fecha ya pasó; al entrar sin reservación verán un aviso.
+            </p>
+
+            <div class="mc-a11__enlace-caja">
+                <input type="text" id="enlace-resenas" value="{{ $urlResenas }}" readonly aria-label="Enlace para reseñas">
+                <button type="button" class="mc-a11__enlace-copiar" data-copiar="enlace-resenas">Copiar enlace</button>
+            </div>
+
+            @if ($urlLocal)
+                <p class="mc-a11__enlace-aviso">
+                    Este enlace apunta a <strong>localhost</strong>, así que el QR no funcionará desde un celular.
+                    Antes de imprimirlo, pon el dominio público en <code>APP_URL</code> del servidor.
+                </p>
+            @endif
+        </div>
+
+        <div class="mc-a11__enlace-qr">
+            <img src="{{ route('admin.calificaciones.qr') }}"
+                 alt="Código QR que apunta a {{ $urlResenas }}"
+                 width="180" height="180">
+            <a href="{{ route('admin.calificaciones.qr', ['descargar' => 1]) }}">Descargar PNG para imprimir</a>
+        </div>
+    </section>
+
+    @push('scripts')
+        <script>
+            document.querySelectorAll('[data-copiar]').forEach(function (boton) {
+                boton.addEventListener('click', function () {
+                    var campo = document.getElementById(boton.dataset.copiar);
+                    campo.select();
+                    if (navigator.clipboard) {
+                        navigator.clipboard.writeText(campo.value);
+                    } else {
+                        document.execCommand('copy');
+                    }
+                    boton.textContent = '¡Copiado!';
+                    setTimeout(function () { boton.textContent = 'Copiar enlace'; }, 2000);
+                });
+            });
+        </script>
+    @endpush
+
     {{-- PROMEDIO POR ASPECTO --}}
     @if ($aspectos->whereNotNull('promedio')->isNotEmpty())
         <section class="panel mc-a11__aspectos" aria-label="Promedio por aspecto">
