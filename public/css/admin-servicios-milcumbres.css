@@ -106,6 +106,25 @@
     font-weight: 600;
 }
 
+.mc-svi__textos {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #E3E8E5;
+}
+
+.mc-svi__form textarea {
+    flex: 1 1 100%;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #CFD8D4;
+    border-radius: 8px;
+    font: inherit;
+    font-size: .92rem;
+    line-height: 1.5;
+    resize: vertical;
+}
+
 .mc-svi__boton,
 .mc-svi__secundario {
     padding: 9px 16px;

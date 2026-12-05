@@ -46,7 +46,7 @@ return [
         'texto' => 'Metodologías vivenciales para escuelas, que integran ciencia, arte y juego en el aprendizaje al aire libre.',
         'detalle' => 'Fomentamos la educación ambiental conectando experiencias recreativas con proyectos de regeneración, inspirando una nueva forma de aprender y convivir con la naturaleza.',
         'imagen' => 'img/hero-experiencias/sec-10.jpg',
-        'color' => 'verde',
+        'color' => 'naranja',
         'destino' => null,
     ],
     'proyectos' => [

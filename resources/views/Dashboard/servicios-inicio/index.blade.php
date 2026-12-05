@@ -1,5 +1,5 @@
 {{-- Servicios de inicio: imagen de cada tarjeta de «Servicios» de la página de inicio.
-     Tabla: servicios_inicio (columna imagen). Textos: config/servicios_inicio.php --}}
+     Tabla: servicios_inicio (imagen, texto y descripción). Valores iniciales: config/servicios_inicio.php --}}
 @extends('layouts.admin')
 
 @section('titulo', 'Servicios de inicio')
@@ -14,7 +14,7 @@
     <header class="mc-svi__cabecera">
         <span class="mc-svi__eyebrow">CONTENIDO · INICIO</span>
         <h1>Servicios <em>de inicio.</em></h1>
-        <p>Cambia la imagen de cada tarjeta de la sección «Servicios». Los textos no se editan desde aquí. Para una foto que se vea bien, usa una imagen vertical de al menos 900 px de alto.</p>
+        <p>Cambia la imagen y los textos de cada tarjeta de la sección «Servicios». El nombre no se edita. Para una foto que se vea bien, usa una imagen vertical de al menos 900 px de alto.</p>
     </header>
 
     @if (session('ok'))
@@ -47,9 +47,19 @@
                     <form method="POST" action="{{ route('admin.servicios.update', $servicio) }}" enctype="multipart/form-data" class="mc-svi__form">
                         @csrf
                         @method('PUT')
-                        <label for="imagen-{{ $servicio->id_servicio_inicio }}">Nueva imagen (JPG, PNG o WEBP, máx. 4 MB)</label>
+                        <label for="imagen-{{ $servicio->id_servicio_inicio }}">Nueva imagen (JPG, PNG o WEBP, máx. 10 MB)</label>
                         <input type="file" name="imagen" id="imagen-{{ $servicio->id_servicio_inicio }}" accept="image/jpeg,image/png,image/webp" required>
                         <button type="submit" class="mc-svi__boton">Subir imagen</button>
+                    </form>
+
+                    <form method="POST" action="{{ route('admin.servicios.textos', $servicio) }}" class="mc-svi__form mc-svi__textos">
+                        @csrf
+                        @method('PUT')
+                        <label for="texto-{{ $servicio->id_servicio_inicio }}">Texto principal (máx. 400 caracteres)</label>
+                        <textarea name="texto" id="texto-{{ $servicio->id_servicio_inicio }}" rows="3" maxlength="400" required>{{ $servicio->texto }}</textarea>
+                        <label for="detalle-{{ $servicio->id_servicio_inicio }}">Descripción al abrir la tarjeta (máx. 600 caracteres)</label>
+                        <textarea name="detalle" id="detalle-{{ $servicio->id_servicio_inicio }}" rows="5" maxlength="600" required>{{ $servicio->detalle }}</textarea>
+                        <button type="submit" class="mc-svi__boton">Guardar textos</button>
                     </form>
 
                     @if ($servicio->imagen)

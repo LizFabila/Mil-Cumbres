@@ -40,12 +40,12 @@ class ServicioInicioController extends Controller
         }
 
         $request->validate([
-            'imagen' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'imagen' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ], [
             'imagen.required' => 'Elige una imagen.',
             'imagen.image' => 'El archivo debe ser una imagen.',
             'imagen.mimes' => 'Usa una imagen JPG, PNG o WEBP.',
-            'imagen.max' => 'La imagen no debe pesar más de 4 MB.',
+            'imagen.max' => 'La imagen no debe pesar más de 10 MB.',
         ]);
 
         $anterior = $servicio->imagen;
@@ -55,6 +55,25 @@ class ServicioInicioController extends Controller
 
         return redirect()->route('admin.servicios.index')
             ->with('ok', "Imagen de «{$servicio->nombre}» actualizada.");
+    }
+
+    /** Cambia el texto principal y la descripción que aparece al abrir la tarjeta. */
+    public function textos(Request $request, ServicioInicio $servicio): RedirectResponse
+    {
+        $datos = $request->validate([
+            'texto' => ['required', 'string', 'max:400'],
+            'detalle' => ['required', 'string', 'max:600'],
+        ], [
+            'texto.required' => 'Escribe el texto principal.',
+            'texto.max' => 'El texto principal no debe pasar de 400 caracteres.',
+            'detalle.required' => 'Escribe la descripción.',
+            'detalle.max' => 'La descripción no debe pasar de 600 caracteres.',
+        ]);
+
+        $servicio->update($datos);
+
+        return redirect()->route('admin.servicios.index')
+            ->with('ok', "Textos de «{$servicio->nombre}» guardados.");
     }
 
     /** Borra la foto anterior solo si era un archivo subido (no la original del repo). */
