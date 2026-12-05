@@ -769,3 +769,45 @@
 .mc-res-titulo:first-child {
     margin-top: 0;
 }
+
+/* Formulario de reseña sin reservación */
+.mc-res-form {
+    display: grid;
+    gap: 16px;
+    max-width: 640px;
+}
+
+.mc-res-campo {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.mc-res-campo small {
+    font-weight: 400;
+    opacity: .7;
+}
+
+.mc-res-campo select,
+.mc-res-campo textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #DCE5DB;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 400;
+    background: #fff;
+}
+
+.mc-res-check {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: .95rem;
+}
+
+.mc-res-enviar {
+    justify-self: start;
+    border: 0;
+    cursor: pointer;
+}

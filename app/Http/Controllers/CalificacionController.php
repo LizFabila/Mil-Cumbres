@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\AsignaExperiencia;
+use App\Models\Experiencia;
 use App\Models\AspectoCalificacion;
 use App\Models\Calificacion;
 use App\Models\CalificacionAspecto;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /** C16 · Calificar una experiencia vivida. */
@@ -81,6 +83,57 @@ class CalificacionController extends Controller
         }
 
         return 'vencida';
+    }
+
+    /** Formulario para reseñar cualquier experiencia, con o sin reservación. */
+    public function nueva(Request $request): View
+    {
+        return view('Calificaciones.resenas-nueva', [
+            'experiencias' => Experiencia::orderBy('nombre')->get(['id_experiencia', 'nombre']),
+            'etiquetas' => Calificacion::ETIQUETAS_ESTRELLAS,
+            'preseleccion' => (int) $request->query('experiencia'),
+        ]);
+    }
+
+    /** Guarda una reseña sin reservación. Una por persona y experiencia; se publica al momento. */
+    public function guardarGeneral(Request $request): RedirectResponse
+    {
+        $datos = $request->validate([
+            'id_experiencia' => ['required', 'integer', Rule::exists('experiencias', 'id_experiencia')->whereNull('deleted_at')],
+            'estrellas' => ['required', 'integer', 'between:1,5'],
+            'comentario' => ['nullable', 'string', 'max:1500'],
+            'permite_publicar' => ['nullable', 'boolean'],
+        ], [
+            'id_experiencia.required' => 'Elige la experiencia que quieres reseñar.',
+            'id_experiencia.exists' => 'Esa experiencia ya no está disponible.',
+            'estrellas.required' => 'Elige de 1 a 5 estrellas.',
+            'comentario.max' => 'El comentario puede tener hasta 1,500 caracteres.',
+        ]);
+
+        $usuario = $request->user();
+
+        // Cuenta también las reseñas que ya dio por una reservación de esa experiencia.
+        $yaReseno = Calificacion::where('id_persona', $usuario->id_persona)
+            ->where('id_experiencia', $datos['id_experiencia'])
+            ->exists();
+
+        if ($yaReseno) {
+            return back()->withInput()->withErrors([
+                'id_experiencia' => 'Ya tienes una reseña de esta experiencia. Puedes editarla desde Mis solicitudes.',
+            ]);
+        }
+
+        Calificacion::create([
+            'id_asigna_exp' => null,
+            'id_persona' => $usuario->id_persona,
+            'id_experiencia' => $datos['id_experiencia'],
+            'estrellas' => $datos['estrellas'],
+            'comentario' => filled($datos['comentario'] ?? null) ? trim($datos['comentario']) : null,
+            'permite_publicar' => $request->boolean('permite_publicar'),
+            'estado' => 'publicada',
+        ]);
+
+        return redirect()->route('resenas.index')->with('ok', '¡Gracias! Publicamos tu reseña.');
     }
 
     /** Formulario (alta o edición dentro del plazo). */

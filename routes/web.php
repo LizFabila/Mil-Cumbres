@@ -69,6 +69,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Enlace público para reseñar (código QR). Pide sesión porque solo reseñan quienes reservaron.
     Route::get('/resenas', [CalificacionController::class, 'resenas'])->name('resenas.index');
+    Route::get('/resenas/nueva', [CalificacionController::class, 'nueva'])->name('resenas.nueva');
+    Route::post('/resenas', [CalificacionController::class, 'guardarGeneral'])
+        ->middleware('throttle:5,1')->name('resenas.store');
 
     Route::get('/calificar/{asignacion}', [CalificacionController::class, 'create'])
         ->whereNumber('asignacion')->name('calificaciones.create');                                     // C16

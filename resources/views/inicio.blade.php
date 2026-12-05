@@ -505,8 +505,8 @@
                                     {{ $resena->persona?->nombre }}
                                     {{ $resena->persona?->ap ? mb_substr($resena->persona->ap, 0, 1).'.' : '' }}
                                 </strong>
-                                @if ($resena->asignacion?->experiencia)
-                                    <span>{{ $resena->asignacion->experiencia->nombre }}</span>
+                                @if ($resena->experiencia)
+                                    <span>{{ $resena->experiencia->nombre }}</span>
                                 @endif
                             </footer>
                         </blockquote>

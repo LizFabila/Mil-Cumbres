@@ -29,14 +29,29 @@
                 <em>reseña</em>
             </h1>
             <p>
-                Puedes reseñar las experiencias que ya viviste con Mil Cumbres.
-                Solo quienes reservaron una experiencia y ya pasó su fecha pueden hacerlo.
+                Cuéntanos cómo te fue en cualquier experiencia de Mil Cumbres.
+                Si reservaste una y ya pasó su fecha, también la verás aquí.
             </p>
         </div>
     </section>
 
     <section class="mc-cal-cuerpo">
         <div class="mc-cal-contenedor">
+
+            @if (session('ok'))
+                <div class="aviso aviso--info" role="status"><strong>{{ session('ok') }}</strong></div>
+            @endif
+
+            <div class="mc-cal-invita">
+                <div>
+                    <strong>Escribe una reseña</strong>
+                    <p>No necesitas una reservación. Elige la experiencia y cuéntanos tu opinión.</p>
+                </div>
+                <a class="mc-cal-invita__boton" href="{{ route('resenas.nueva') }}">
+                    Escribir reseña
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
 
             @if ($porCalificar->isNotEmpty())
                 <h2 class="mc-res-titulo">Por reseñar</h2>
@@ -112,8 +127,7 @@
                     <div>
                         <strong>Todavía no tienes experiencias para reseñar</strong>
                         <p>
-                            Cuando vivas una experiencia que hayas reservado con Mil Cumbres,
-                            podrás dejar tu reseña desde este mismo enlace.
+                            Cuando vivas una experiencia con Mil Cumbres, aparecerá aquí.
                         </p>
                     </div>
                     <a class="mc-cal-invita__boton" href="{{ route('experiencias.index') }}">
