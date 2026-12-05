@@ -137,4 +137,5 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/opiniones/qr', [Admin\CalificacionController::class, 'qr'])->name('calificaciones.qr');         // QR del enlace de reseñas
     Route::patch('/opiniones/{calificacion}/estado', [Admin\CalificacionController::class, 'estado'])->name('calificaciones.estado');
     Route::patch('/opiniones/{calificacion}/respuesta', [Admin\CalificacionController::class, 'respuesta'])->name('calificaciones.respuesta');
+    Route::delete('/opiniones/{calificacion}', [Admin\CalificacionController::class, 'destroy'])->name('calificaciones.destroy');
 });

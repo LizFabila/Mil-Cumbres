@@ -166,8 +166,8 @@ class CalificacionController extends Controller
                 'recomendacion' => $datos['recomendacion'] ?? null,
                 'comentario' => filled($datos['comentario'] ?? null) ? trim($datos['comentario']) : null,
                 'permite_publicar' => $request->boolean('permite_publicar'),
-                // Una edición vuelve a revisión para que el admin vea el texto nuevo.
-                'estado' => 'pendiente',
+                // Se publica al momento. El admin solo filtra u oculta; en el sitio se ve si el cliente dio permiso.
+                'estado' => 'publicada',
             ];
 
             if ($calificacion) {

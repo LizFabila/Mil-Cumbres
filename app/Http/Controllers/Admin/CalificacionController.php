@@ -92,6 +92,14 @@ class CalificacionController extends Controller
         ]);
     }
 
+    /** Elimina una opinión (borrado lógico). El cliente puede volver a reseñar esa experiencia. */
+    public function destroy(Calificacion $calificacion): RedirectResponse
+    {
+        $calificacion->delete();
+
+        return back()->with('ok', 'Opinión eliminada.');
+    }
+
     /** Publicar, ocultar o regresar a pendiente. */
     public function estado(Request $request, Calificacion $calificacion): RedirectResponse
     {

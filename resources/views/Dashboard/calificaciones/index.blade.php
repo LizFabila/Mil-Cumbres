@@ -225,6 +225,11 @@
                             <button class="btn btn--secundario btn--chico" name="estado" value="pendiente">Regresar a revisión</button>
                         @endif
                     </form>
+                    <form method="POST" action="{{ route('admin.calificaciones.destroy', $c) }}"
+                          onsubmit="return confirm('¿Eliminar esta opinión? El cliente podrá volver a reseñar esta experiencia.');">
+                        @csrf @method('DELETE')
+                        <button class="btn btn--secundario btn--chico" type="submit">Eliminar</button>
+                    </form>
 
                     <details class="mc-a11__responder" @if ($bajo) open @endif>
                         <summary>{{ $c->respuesta ? 'Editar respuesta' : 'Responder' }}</summary>
