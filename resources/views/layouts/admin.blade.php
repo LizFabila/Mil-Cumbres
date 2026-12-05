@@ -35,6 +35,7 @@
         request()->routeIs('admin.reservas.*') => 'Añadir reservación',
         request()->routeIs('admin.usuarios.*') => 'Usuarios',
         request()->routeIs('admin.apariencia.*') => 'Apariencia',
+        request()->routeIs('admin.servicios.*') => 'Servicios de inicio',
         request()->routeIs('admin.calificaciones.*') => 'Opiniones',
         request()->routeIs('admin.ofertas.*') => 'Ofertas',
         default => 'Administración',
@@ -124,6 +125,10 @@
                     <a href="{{ route('admin.apariencia.edit') }}" @class(['mc-adm-nav__link', 'is-active' => request()->routeIs('admin.apariencia.*')])>
                         <span class="mc-adm-nav__icon" aria-hidden="true"><svg><use href="#mc-i-palette"/></svg></span>
                         <span class="mc-adm-nav__name">Apariencia</span>
+                    </a>
+                    <a href="{{ route('admin.servicios.index') }}" @class(['mc-adm-nav__link', 'is-active' => request()->routeIs('admin.servicios.*')])>
+                        <span class="mc-adm-nav__icon" aria-hidden="true"><svg><use href="#mc-i-leaf"/></svg></span>
+                        <span class="mc-adm-nav__name">Servicios de inicio</span>
                     </a>
                 </div>
             </section>

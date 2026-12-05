@@ -759,3 +759,13 @@
         transform: none;
     }
 }
+
+/* Página de reseñas (enlace del QR): títulos de sección */
+.mc-res-titulo {
+    margin: 28px 0 12px;
+    font-size: 1.1rem;
+}
+
+.mc-res-titulo:first-child {
+    margin-top: 0;
+}

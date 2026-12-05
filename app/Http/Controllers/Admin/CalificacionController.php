@@ -7,8 +7,12 @@ use App\Models\AspectoCalificacion;
 use App\Models\Calificacion;
 use App\Models\CalificacionAspecto;
 use App\Models\Experiencia;
+use Endroid\QrCode\ErrorCorrectionLevel;
+use Endroid\QrCode\QrCode;
+use Endroid\QrCode\Writer\PngWriter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -60,6 +64,40 @@ class CalificacionController extends Controller
             'filtros' => $filtros,
             'experiencias' => Experiencia::whereIn('id_experiencia', Calificacion::select('id_experiencia'))->orderBy('nombre')->get(['id_experiencia', 'nombre']),
         ]);
+    }
+
+    /**
+     * Código QR (PNG) que apunta al enlace de reseñas. Se muestra en el panel
+     * y, con ?descargar=1, se descarga para imprimir.
+     */
+    public function qr(Request $request): Response
+    {
+        $qr = new QrCode(
+            data: route('resenas.index'),
+            errorCorrectionLevel: ErrorCorrectionLevel::Medium,
+            size: 800,
+            margin: 40,
+        );
+
+        $png = (new PngWriter())->write($qr)->getString();
+
+        $disposicion = $request->boolean('descargar')
+            ? 'attachment; filename="qr-resenas-mil-cumbres.png"'
+            : 'inline';
+
+        return response($png, 200, [
+            'Content-Type' => 'image/png',
+            'Content-Disposition' => $disposicion,
+            'Cache-Control' => 'no-cache, private',
+        ]);
+    }
+
+    /** Elimina una opinión (borrado lógico). El cliente puede volver a reseñar esa experiencia. */
+    public function destroy(Calificacion $calificacion): RedirectResponse
+    {
+        $calificacion->delete();
+
+        return back()->with('ok', 'Opinión eliminada.');
     }
 
     /** Publicar, ocultar o regresar a pendiente. */

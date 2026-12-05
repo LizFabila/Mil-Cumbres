@@ -184,45 +184,54 @@
 
     {{-- ======================================= --}}
     {{-- ======================================= --}}
-    {{-- SERVICIOS (según el PDF «Mil Cumbres Turismo Regenerativo», página 5) --}}
+    {{-- SERVICIOS: tarjetas compactas (imagen + título). Al tocar una, se desliza a la izquierda
+         y aparece su descripción a la derecha. Textos: config/servicios_inicio.php
+         Imágenes: panel «Servicios de inicio». Comportamiento: public/js/inicio-servicios.js --}}
     {{-- ======================================= --}}
-
-    @php
-        $coloresServicios = [
-            'var(--naranja-monarca, #E8771E)',
-            'var(--azul, var(--tema-secundario, #2F6690))',
-            'var(--verde, var(--tema-principal, #176954))',
-            'var(--naranja-monarca, #E8771E)',
-            'var(--azul, var(--tema-secundario, #2F6690))',
-        ];
-        $iconosServicios = ['ico-experiencias.png', 'ico-transformacion.png', 'ico-pedagogia.png', 'ico-terapia.png', 'ico-proyectos.png'];
-        $servicios = [
-            ['Experiencias', 'Vivencias que trascienden en la vida. Diseñamos experiencias que reconectan con la esencia de ser, la comunidad y la naturaleza, despertando conciencia y dejando impacto en los viajeros y en el territorio.', 'Senderismo, avistamiento de luciérnagas, mariposa monarca, observación de aves, recolección de hongos silvestres, baño de bosque, meditación y campamentos.'],
-            ['Transformación organizacional', 'Programas empresariales en entornos naturales que fortalecen equipos, inspiran propósito y promueven el liderazgo regenerativo.', 'La naturaleza se convierte en espacio de creatividad, innovación y alta conexión. A través de dinámicas y herramientas de impacto, cultivamos bienestar, cohesión y sentido compartido para potenciar la alineación de equipos, la colaboración y la productividad.'],
-            ['Pedagogía de naturaleza', 'Metodologías vivenciales para escuelas, que integran ciencia, arte y juego en el aprendizaje al aire libre.', 'Fomentamos la educación ambiental conectando experiencias recreativas con proyectos de regeneración, inspirando una nueva forma de aprender y convivir con la naturaleza.'],
-            ['Terapia de naturaleza', 'Espacios seguros donde las personas pueden conectarse de manera sana y recíproca con la naturaleza a través de los sentidos.', 'Ideal para personas y organizaciones que buscan bienestar consciente y armonía. La naturaleza nos guía en procesos de reconexión y transformación personal y colectiva.'],
-            ['Proyectos', 'Consultoría y acciones colectivas que regeneran ecosistemas y fortalecen comunidades.', 'Contribuimos a la naturaleza a través de todas nuestras experiencias, impulsando un modelo integral que crea las condiciones fértiles para que la vida prospere.'],
-        ];
-    @endphp
 
     <section class="ini2-servicios" id="servicios" aria-labelledby="ini2-servicios-titulo">
         <div class="contenedor">
 
             <div class="ini2-cabecera" data-ini2>
                 <h2 id="ini2-servicios-titulo">Servicios</h2>
+                <p class="ini2-servicios__ayuda">Toca una tarjeta para conocer cada servicio.</p>
             </div>
 
             <div class="ini2-servicios__lista">
                 @foreach ($servicios as $servicio)
-                    <article class="ini2-servicio ini2-elevable" data-ini2
-                             style="--c: {{ $coloresServicios[$loop->index % count($coloresServicios)] }}; --retardo: {{ $loop->index * 120 }}ms">
-                        <div class="ini2-servicio__cabecera">
-                            <img class="ini2-servicio__icono" src="{{ asset('img/servicios/'.$iconosServicios[$loop->index]) }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <h3 class="ini2-servicio__nombre">{{ $servicio[0] }}</h3>
+                    @if ($servicio->url_destino)
+                        {{-- Experiencias: la tarjeta lleva directo al catálogo, sin desplegarse --}}
+                        <div class="ini2-servicio ini2-servicio--enlace ini2-servicio--{{ $servicio->color }} ini2-elevable" data-ini2
+                             style="--retardo: {{ $loop->index * 120 }}ms">
+                            <a class="ini2-servicio__tarjeta" href="{{ $servicio->url_destino }}">
+                                <span class="ini2-servicio__foto">
+                                    <img src="{{ $servicio->url_imagen }}" alt="" loading="lazy" decoding="async">
+                                </span>
+                                <span class="ini2-servicio__titulo">{{ $servicio->nombre }}</span>
+                                <span class="ini2-servicio__accion">Ver experiencias &rarr;</span>
+                            </a>
                         </div>
-                        <p class="ini2-servicio__texto">{{ $servicio[1] }}</p>
-                        <p class="ini2-servicio__detalle">{{ $servicio[2] }}</p>
-                    </article>
+                    @else
+                        <div class="ini2-servicio ini2-servicio--{{ $servicio->color }} ini2-elevable" data-ini2 data-servicio
+                             style="--retardo: {{ $loop->index * 120 }}ms">
+                            <div class="ini2-servicio__pista">
+                                <button type="button" class="ini2-servicio__tarjeta" aria-expanded="false"
+                                        aria-controls="ini2-servicio-{{ $servicio->clave }}-info">
+                                    <span class="ini2-servicio__foto">
+                                        <img src="{{ $servicio->url_imagen }}" alt="" loading="lazy" decoding="async">
+                                    </span>
+                                    <span class="ini2-servicio__titulo">{{ $servicio->nombre }}</span>
+                                    <span class="ini2-servicio__accion">Conocer más +</span>
+                                </button>
+
+                                <div class="ini2-servicio__info" id="ini2-servicio-{{ $servicio->clave }}-info">
+                                    <h3 class="ini2-servicio__nombre" tabindex="-1">{{ $servicio->nombre }}</h3>
+                                    <p class="ini2-servicio__texto">{{ $servicio->texto }}</p>
+                                    <p class="ini2-servicio__detalle">{{ $servicio->detalle }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
                 @endforeach
             </div>
 
@@ -630,4 +639,5 @@
 @push('scripts')
     <script src="{{ asset('js/inicio-carrusel.js') }}" defer></script>
     <script src="{{ asset('js/inicio-secciones.js') }}" defer></script>
+    <script src="{{ asset('js/inicio-servicios.js') }}" defer></script>
 @endpush

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\CatalogoExperiencia;
 use App\Models\Experiencia;
+use App\Models\ServicioInicio;
 use Illuminate\View\View;
 
 class InicioController extends Controller
@@ -32,6 +33,9 @@ class InicioController extends Controller
             ->take(6)
             ->get();
 
+        // Tarjetas de «Servicios», en el orden de la página (imagen editable desde el panel).
+        $servicios = ServicioInicio::ordenados();
+
         $esEjemplo = false;
 
         if ($resenas->isEmpty() && config('milcumbres.resenas_ejemplo')) {
@@ -48,7 +52,7 @@ class InicioController extends Controller
             ]);
         }
 
-        return view('inicio', compact('tipos', 'destacadas', 'carrusel', 'resenas', 'esEjemplo'));
+        return view('inicio', compact('tipos', 'destacadas', 'carrusel', 'resenas', 'esEjemplo', 'servicios'));
     }
 
     /** C13 · Nuestro modelo */
