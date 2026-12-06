@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin;
+use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RecuperarContrasenaController;
 use App\Http\Controllers\Auth\RegistroController;
@@ -38,6 +39,13 @@ Route::middleware('guest')->group(function () {
     Route::post('/olvide-contrasena', [RecuperarContrasenaController::class, 'store'])->name('password.email');
     Route::get('/restablecer-contrasena/{token}', [RecuperarContrasenaController::class, 'edit'])->name('password.reset');
     Route::post('/restablecer-contrasena', [RecuperarContrasenaController::class, 'update'])->name('password.update');
+
+    // C17 · Iniciar sesión o registrarse con Google
+    Route::get('/auth/google', [GoogleController::class, 'redirigir'])->name('google.redirigir');
+    Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
+    Route::get('/registro/google', [GoogleController::class, 'completar'])->name('google.completar');
+    Route::post('/registro/google', [GoogleController::class, 'guardar'])
+        ->middleware('throttle:10,1')->name('google.guardar');
 });
 
 // C15 · Verificación de correo: funciona sin sesión, porque sin verificar no se puede iniciar sesión.

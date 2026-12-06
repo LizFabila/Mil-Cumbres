@@ -130,6 +130,7 @@
         <ul>
             <li><strong>Identificación y contacto:</strong> nombre, apellidos, correo electrónico y teléfono.</li>
             <li><strong>De tu cuenta:</strong> contraseña, que se guarda cifrada y que nadie en Mil Cumbres puede leer.</li>
+            <li><strong>Si te registras o inicias sesión con Google:</strong> Google nos envía tu nombre, apellidos, correo electrónico y un número que identifica tu cuenta de Google. Solo los usamos para crear tu cuenta y reconocerte cuando vuelvas a entrar. No recibimos tu contraseña de Google y no guardamos tu foto de perfil.</li>
             <li><strong>De tus solicitudes:</strong> experiencias elegidas, fechas deseadas, número de personas y las notas que decidas escribir.</li>
             <li><strong>De consultorías:</strong> nombre y tipo de la organización que representas, su ubicación y la descripción de lo que necesitas.</li>
             <li><strong>Financieros:</strong> referencia de la transferencia y comprobante de pago, que puede mostrar tu nombre, banco y parte de tu número de cuenta.</li>
@@ -175,6 +176,12 @@
         <p>
             Para operar el sitio usamos proveedores de alojamiento web y de correo electrónico, que
             tratan los datos solo por cuenta y bajo instrucciones de Mil Cumbres.
+        </p>
+        <p>
+            Si eliges entrar con tu cuenta de Google, Google LLC confirma tu identidad y nos comparte
+            los datos indicados en el apartado 2. El uso que Google hace de tu información se rige
+            por su propia política de privacidad. Puedes seguir usando el sitio con tu correo y
+            contraseña si no quieres usar Google.
         </p>
     </section>
 
