@@ -21,10 +21,16 @@ class ExperienciaController extends Controller
         ]);
 
         $experiencias = Experiencia::with(['zona', 'zonas', 'catalogo', 'imagenes'])
+            // Solicitudes no canceladas: ordenan las experiencias que el admin no marcó como populares.
+            ->withCount(['solicitudes as solicitudes_count' => fn ($q) => $q->where('solicitudes.estado', '!=', 'cancelada')])
             ->when($filtros['tipo'] ?? null, fn ($q, $tipo) => $q->where('id_catalogo_exp', $tipo))
             ->when($filtros['zona'] ?? null, fn ($q, $zona) => $q->where(fn ($w) => $w->where('id_zona', $zona)
                 ->orWhereHas('zonas', fn ($z) => $z->where('zonas.id_zona', $zona))))
             ->when($filtros['q'] ?? null, fn ($q, $texto) => $q->where('nombre', 'like', "%{$texto}%"))
+            // Primero las marcadas por el admin (1 = la más popular); después, las más solicitadas; al final, por nombre.
+            ->orderByRaw('popularidad IS NULL')
+            ->orderBy('popularidad')
+            ->orderByDesc('solicitudes_count')
             ->orderBy('nombre')
             ->paginate(9)
             ->withQueryString();

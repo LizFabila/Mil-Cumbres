@@ -222,11 +222,6 @@
                                             @endif
                                             {{ $exp->precio_actual_texto }}
                                         </strong>
-                                        @foreach ($exp->grupos as $grupo)
-                                            <small class="mc-c06__opcion-grupo">
-                                                Grupo {{ $grupo->rangoTexto() }}: ${{ number_format($exp->precioGrupoActual($grupo), 2) }}
-                                            </small>
-                                        @endforeach
                                     </label>
                                         <div
                                             class="campo fecha-experiencia"

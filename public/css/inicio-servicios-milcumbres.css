@@ -240,7 +240,3 @@
     filter: none;
 }
 
-/* ---------- Valores: mismo naranja monarca que los servicios (cabecera y borde del icono) ---------- */
-.ini2-quienes .ini2-paso-card--valores {
-    --c: var(--naranja-monarca, #E8771E);
-}

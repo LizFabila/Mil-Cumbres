@@ -28,7 +28,7 @@ class Experiencia extends Model
 
     protected $fillable = [
         'nombre', 'id_zona', 'id_catalogo_exp', 'resumen', 'temporada',
-        'duracion', 'precio', 'tipo_precio', 'requisitos', 'imagen',
+        'duracion', 'precio', 'tipo_precio', 'requisitos', 'imagen', 'popularidad',
     ];
 
     protected function casts(): array

@@ -131,8 +131,6 @@ h1 em, h2 em, h3 em, h4 em { color: var(--az-naranja-texto); }
 }
 .inicio-btn--claro:hover { background: #EEF5FC !important; }
 
-/* Tarjeta «Valores» de Inicio: su naranja propio se oscurece para leerse sobre blanco */
-.ini2-paso-card--valores h3 { color: var(--az-naranja-texto) !important; }
 
 /* Panel: el lema junto al logotipo de la barra lateral en marino */
 .mc-adm-sidebar .marca__lema,
