@@ -10,112 +10,73 @@ use App\Models\CalificacionAspecto;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /** C16 · Calificar una experiencia vivida. */
 class CalificacionController extends Controller
 {
-    /**
-     * Enlace público para reseñar (el que va en el código QR).
-     * Solo muestra las experiencias que la persona reservó; la regla de fondo
-     * (fecha pasada, solicitud completada y plazo abierto) vive en AsignaExperiencia::puedeCalificarse().
-     */
-    public function resenas(Request $request): View
-    {
-        $usuario = $request->user();
-
-        $calificadas = Calificacion::where('id_persona', $usuario->id_persona)
-            ->get()
-            ->keyBy('id_asigna_exp');
-
-        $items = $usuario->solicitudes()
-            ->with('experiencias')
-            ->latest()
-            ->get()
-            ->flatMap(function ($solicitud) use ($calificadas) {
-                return $solicitud->experiencias->map(function ($exp) use ($solicitud, $calificadas) {
-                    $asignacion = $exp->pivot;
-                    $asignacion->setRelation('solicitud', $solicitud);
-                    $calificacion = $calificadas->get($asignacion->id_asigna_exp);
-
-                    return [
-                        'experiencia' => $exp,
-                        'asignacion' => $asignacion,
-                        'calificacion' => $calificacion,
-                        'situacion' => $this->situacion($asignacion, $calificacion),
-                    ];
-                });
-            })
-            ->sortBy(fn ($item) => $item['asignacion']->fechaExperiencia()?->timestamp ?? 0)
-            ->values();
-
-        return view('Calificaciones.resenas', [
-            'porCalificar' => $items->where('situacion', 'por_calificar')->values(),
-            'hechas' => $items->where('situacion', 'hecha')->values(),
-            'proximas' => $items->where('situacion', 'proxima')->values(),
-            'enEspera' => $items->where('situacion', 'en_espera')->values(),
-        ]);
-    }
-
-    /** En qué punto está una reservación para efectos de la reseña. */
-    private function situacion(AsignaExperiencia $asignacion, ?Calificacion $calificacion): string
-    {
-        if ($calificacion) {
-            return 'hecha';
-        }
-
-        if ($asignacion->solicitud?->estado === 'cancelada') {
-            return 'cancelada';
-        }
-
-        if ($asignacion->puedeCalificarse()) {
-            return 'por_calificar';
-        }
-
-        if ($asignacion->fechaExperiencia()?->isFuture()) {
-            return 'proxima';
-        }
-
-        // Ya pasó la fecha pero Mil Cumbres aún no marca la reservación como completada.
-        if ($asignacion->solicitud?->estado !== 'completada') {
-            return 'en_espera';
-        }
-
-        return 'vencida';
-    }
-
-    /** Formulario para reseñar cualquier experiencia, con o sin reservación. */
+    /** Formulario para reseñar cualquier experiencia, con o sin reservación, y resumen de reseñas. */
     public function nueva(Request $request): View
     {
         return view('Calificaciones.resenas-nueva', [
             'experiencias' => Experiencia::orderBy('nombre')->get(['id_experiencia', 'nombre']),
             'etiquetas' => Calificacion::ETIQUETAS_ESTRELLAS,
             'preseleccion' => (int) $request->query('experiencia'),
+            'resumen' => Calificacion::metricas(Calificacion::query()->vigentes()),
         ]);
     }
 
-    /** Guarda una reseña sin reservación. Una por persona y experiencia; se publica al momento. */
+    /**
+     * Guarda una reseña sin reservación: experiencia del catálogo u otra escrita a mano,
+     * hasta 15 fotos. Una por persona y experiencia. Se publica al momento.
+     */
     public function guardarGeneral(Request $request): RedirectResponse
     {
         $datos = $request->validate([
-            'id_experiencia' => ['required', 'integer', Rule::exists('experiencias', 'id_experiencia')->whereNull('deleted_at')],
+            'id_experiencia' => ['required', 'string', 'max:20'],
+            'otra_experiencia' => ['nullable', 'string', 'max:120'],
             'estrellas' => ['required', 'integer', 'between:1,5'],
             'comentario' => ['nullable', 'string', 'max:1500'],
-            'permite_publicar' => ['nullable', 'boolean'],
+            'permite_publicar' => ['accepted'],
+            'imagenes' => ['nullable', 'array', 'max:15'],
+            'imagenes.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ], [
             'id_experiencia.required' => 'Elige la experiencia que quieres reseñar.',
-            'id_experiencia.exists' => 'Esa experiencia ya no está disponible.',
             'estrellas.required' => 'Elige de 1 a 5 estrellas.',
+            'permite_publicar.accepted' => 'Autoriza la publicación de tu comentario para enviar tu reseña.',
             'comentario.max' => 'El comentario puede tener hasta 1,500 caracteres.',
+            'imagenes.max' => 'Puedes subir hasta 15 fotos.',
+            'imagenes.*.image' => 'Las fotos deben ser JPG, PNG o WEBP.',
+            'imagenes.*.max' => 'Cada foto puede pesar hasta 5 MB.',
         ]);
 
         $usuario = $request->user();
+        $esOtra = $datos['id_experiencia'] === 'otra';
+        $idExperiencia = null;
+        $otra = null;
 
-        // Cuenta también las reseñas que ya dio por una reservación de esa experiencia.
-        $yaReseno = Calificacion::where('id_persona', $usuario->id_persona)
-            ->where('id_experiencia', $datos['id_experiencia'])
-            ->exists();
+        if ($esOtra) {
+            $otra = trim((string) ($datos['otra_experiencia'] ?? ''));
+            if ($otra === '') {
+                return back()->withInput()->withErrors(['otra_experiencia' => 'Escribe el nombre de la experiencia.']);
+            }
+
+            $yaReseno = Calificacion::where('id_persona', $usuario->id_persona)
+                ->whereRaw('LOWER(otra_experiencia) = ?', [mb_strtolower($otra)])
+                ->exists();
+        } else {
+            $idExperiencia = (int) $datos['id_experiencia'];
+            if (! Experiencia::whereKey($idExperiencia)->exists()) {
+                return back()->withInput()->withErrors(['id_experiencia' => 'Esa experiencia ya no está disponible.']);
+            }
+
+            // Cuenta también las reseñas que ya dio por una reservación de esa experiencia.
+            $yaReseno = Calificacion::where('id_persona', $usuario->id_persona)
+                ->where('id_experiencia', $idExperiencia)
+                ->exists();
+        }
 
         if ($yaReseno) {
             return back()->withInput()->withErrors([
@@ -123,17 +84,29 @@ class CalificacionController extends Controller
             ]);
         }
 
-        Calificacion::create([
+        $calificacion = Calificacion::create([
             'id_asigna_exp' => null,
             'id_persona' => $usuario->id_persona,
-            'id_experiencia' => $datos['id_experiencia'],
+            'id_experiencia' => $idExperiencia,
+            'otra_experiencia' => $otra,
             'estrellas' => $datos['estrellas'],
             'comentario' => filled($datos['comentario'] ?? null) ? trim($datos['comentario']) : null,
-            'permite_publicar' => $request->boolean('permite_publicar'),
+            'permite_publicar' => true,
             'estado' => 'publicada',
         ]);
 
-        return redirect()->route('resenas.index')->with('ok', '¡Gracias! Publicamos tu reseña.');
+        $carpeta = public_path('img/resenas');
+        if (! is_dir($carpeta)) {
+            mkdir($carpeta, 0755, true);
+        }
+
+        foreach ($request->file('imagenes', []) as $foto) {
+            $nombre = Str::uuid().'.'.$foto->extension();
+            $foto->move($carpeta, $nombre);
+            $calificacion->imagenes()->create(['ruta' => 'img/resenas/'.$nombre]);
+        }
+
+        return redirect()->route('resenas.nueva')->with('ok', '¡Gracias! Publicamos tu reseña.');
     }
 
     /** Formulario (alta o edición dentro del plazo). */

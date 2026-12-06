@@ -505,8 +505,15 @@
                                     {{ $resena->persona?->nombre }}
                                     {{ $resena->persona?->ap ? mb_substr($resena->persona->ap, 0, 1).'.' : '' }}
                                 </strong>
-                                @if ($resena->experiencia)
-                                    <span>{{ $resena->experiencia->nombre }}</span>
+                                @if ($resena->experiencia?->nombre ?? ($resena->otra_experiencia ?? null))
+                                    <span>{{ $resena->experiencia?->nombre ?? $resena->otra_experiencia }}</span>
+                                @endif
+                                @if (($resena->imagenes ?? collect())->isNotEmpty())
+                                    <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+                                        @foreach ($resena->imagenes as $foto)
+                                            <img src="{{ asset($foto->ruta) }}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:cover;border-radius:6px">
+                                        @endforeach
+                                    </div>
                                 @endif
                             </footer>
                         </blockquote>

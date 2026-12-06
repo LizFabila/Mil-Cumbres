@@ -33,7 +33,7 @@ class Calificacion extends Model
     protected $primaryKey = 'id_calificacion';
 
     protected $fillable = [
-        'id_asigna_exp', 'id_persona', 'id_experiencia',
+        'id_asigna_exp', 'id_persona', 'id_experiencia', 'otra_experiencia',
         'estrellas', 'recomendacion', 'comentario', 'permite_publicar',
         'estado', 'respuesta', 'fecha_respuesta',
     ];
@@ -61,6 +61,17 @@ class Calificacion extends Model
     public function experiencia(): BelongsTo
     {
         return $this->belongsTo(Experiencia::class, 'id_experiencia', 'id_experiencia');
+    }
+
+    public function imagenes(): HasMany
+    {
+        return $this->hasMany(CalificacionImagen::class, 'id_calificacion', 'id_calificacion');
+    }
+
+    /** Nombre de la experiencia: la del catálogo o la que escribió el cliente. */
+    public function getNombreExperienciaAttribute(): ?string
+    {
+        return $this->experiencia?->nombre ?? $this->otra_experiencia;
     }
 
     public function aspectos(): HasMany

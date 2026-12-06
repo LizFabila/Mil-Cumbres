@@ -28,7 +28,7 @@ class InicioController extends Controller
         // Reseñas reales: solo opiniones publicadas con permiso del cliente y con comentario.
         $resenas = \App\Models\Calificacion::publicadas()
             ->whereNotNull('comentario')
-            ->with(['persona', 'experiencia'])
+            ->with(['persona', 'experiencia', 'imagenes'])
             ->latest()
             ->take(6)
             ->get();

@@ -43,7 +43,7 @@ class CalificacionController extends Controller
 
         $porAtender = Calificacion::requierenAtencion()->count();
 
-        $calificaciones = Calificacion::with(['persona', 'experiencia', 'asignacion.solicitud', 'aspectos.aspecto'])
+        $calificaciones = Calificacion::with(['persona', 'experiencia', 'asignacion.solicitud', 'aspectos.aspecto', 'imagenes'])
             ->when($filtros['experiencia'] ?? null, fn ($q, $v) => $q->where('id_experiencia', $v))
             ->when($filtros['estrellas'] ?? null, fn ($q, $v) => $q->where('estrellas', $v))
             ->when($filtros['estado'] ?? null, fn ($q, $v) => $v === 'atencion'

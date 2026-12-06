@@ -28,7 +28,6 @@
     {{-- ACCESOS: enlace y QR para reseñas --}}
     @php
         $urlResenas = route('resenas.index');
-        $urlLocal = str_contains($urlResenas, 'localhost') || str_contains($urlResenas, '127.0.0.1');
     @endphp
     <div class="mc-a11__accesos">
         <button type="button" class="mc-a11__acceso" data-copiar-url="{{ $urlResenas }}"
@@ -41,9 +40,6 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
             <span>QR</span>
         </a>
-        @if ($urlLocal)
-            <span class="mc-a11__acceso-aviso">Enlace en localhost: pon el dominio público en APP_URL antes de imprimir.</span>
-        @endif
     </div>
 
     @push('scripts')
@@ -85,22 +81,7 @@
         </section>
     @endif
 
-    {{-- FILTROS --}}
-    <nav class="pestanas" aria-label="Filtrar por estado">
-        <a href="{{ route('admin.calificaciones.index', request()->except('estado', 'page')) }}" @class(['activo' => ! $estadoActivo])>
-            Todas <small>{{ $conteos->sum() }}</small>
-        </a>
-        @foreach ($textoEstado as $valor => $texto)
-            <a href="{{ route('admin.calificaciones.index', array_merge(request()->except('page'), ['estado' => $valor])) }}"
-               @class(['activo' => $estadoActivo === $valor])>
-                {{ $texto }} <small>{{ $conteos[$valor] ?? 0 }}</small>
-            </a>
-        @endforeach
-        <a href="{{ route('admin.calificaciones.index', array_merge(request()->except('page'), ['estado' => 'atencion'])) }}"
-           @class(['activo' => $estadoActivo === 'atencion'])>
-            Por atender <small>{{ $porAtender }}</small>
-        </a>
-    </nav>
+
 
     <form class="barra-filtros" method="GET">
         @if ($estadoActivo) <input type="hidden" name="estado" value="{{ $estadoActivo }}"> @endif
@@ -134,7 +115,7 @@
                 <header class="mc-a11__opinion-cabeza">
                     <div>
                         <span class="mc-a11__estrellas" aria-label="{{ $c->estrellas }} de 5 estrellas">{!! $estrellas($c->estrellas) !!}</span>
-                        <strong>{{ $c->experiencia?->nombre ?? 'Experiencia eliminada' }}</strong>
+                        <strong>{{ $c->nombre_experiencia ?? 'Experiencia eliminada' }}</strong>
                         <small>
                             {{ $c->persona?->nombre_completo ?? 'Cliente' }}
                             @if ($c->asignacion?->solicitud)
@@ -148,11 +129,16 @@
                             <span class="mc-a11__chip mc-a11__chip--bajo">Requiere atención</span>
                         @endif
                         <span class="mc-a11__chip mc-a11__chip--{{ $c->estado }}">{{ $textoEstado[$c->estado] }}</span>
-                        @unless ($c->permite_publicar)
-                            <span class="mc-a11__chip">Sin permiso para publicar</span>
-                        @endunless
                     </div>
                 </header>
+
+                @if ($c->imagenes->isNotEmpty())
+                    <div class="mc-a11__fotos">
+                        @foreach ($c->imagenes as $foto)
+                            <a href="{{ asset($foto->ruta) }}" target="_blank" rel="noopener"><img src="{{ asset($foto->ruta) }}" alt="Foto de la reseña" loading="lazy"></a>
+                        @endforeach
+                    </div>
+                @endif
 
                 @if ($c->comentario)
                     <p class="mc-a11__comentario">{{ $c->comentario }}</p>

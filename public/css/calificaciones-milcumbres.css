@@ -811,3 +811,72 @@
     border: 0;
     cursor: pointer;
 }
+
+/* Resumen de reseñas (arriba del formulario) */
+.mc-res-resumen {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    max-width: 640px;
+    margin-bottom: 28px;
+    padding: 20px 24px;
+    border: 1px solid #E2DDD0;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.mc-res-resumen__nota {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+}
+
+.mc-res-resumen__nota > strong {
+    font-size: 2.6rem;
+    line-height: 1;
+}
+
+.mc-res-resumen__estrellas {
+    color: #E5A11B;
+    letter-spacing: 2px;
+}
+
+.mc-res-resumen__nota small {
+    opacity: .6;
+}
+
+.mc-res-resumen__barras {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mc-res-resumen__barras li {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr) 36px;
+    gap: 10px;
+    align-items: center;
+    font-size: .85rem;
+}
+
+.mc-res-resumen__pista {
+    height: 8px;
+    border-radius: 99px;
+    background: #ECE8DC;
+    overflow: hidden;
+}
+
+.mc-res-resumen__pista i {
+    display: block;
+    height: 100%;
+    background: #E5A11B;
+}
+
+@media (max-width: 560px) {
+    .mc-res-resumen {
+        grid-template-columns: 1fr;
+    }
+}

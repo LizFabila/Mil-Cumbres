@@ -372,3 +372,19 @@ a.mc-a11__kpi:hover {
     color: #7A5210;
     font-size: .85rem;
 }
+
+/* Fotos de la reseña en el panel */
+.mc-a11__fotos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.mc-a11__fotos img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--a11-borde);
+}
