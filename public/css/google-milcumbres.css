@@ -1,0 +1,92 @@
+/* =====================================================
+   Botón "Continuar con Google" (login, registro)
+   Sigue la guía de marca de Google: fondo blanco, borde gris
+   y el logo "G" original a color.
+===================================================== */
+
+.mc-google {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 4px 0 6px;
+}
+
+.mc-google__separador {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--tm-849389, #849389);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.mc-google__separador::before,
+.mc-google__separador::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #DBE4DA;
+}
+
+.mc-google__boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 18px;
+    border: 1px solid #747775;
+    border-radius: 3px;
+    background: #FFFFFF;
+    color: #1F1F1F;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, box-shadow .2s ease;
+}
+
+.mc-google__boton:hover {
+    background: #F8FAF9;
+    box-shadow: 0 4px 14px rgba(20, 61, 54, .10);
+}
+
+.mc-google__boton:focus-visible {
+    outline: 2px solid var(--tema-principal, #176954);
+    outline-offset: 2px;
+}
+
+.mc-google__logo {
+    flex: none;
+    width: 20px;
+    height: 20px;
+}
+
+/* Correo de Google en "Completa tu registro" (no se puede cambiar) */
+.mc-google__correo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid #DBE4DA;
+    border-radius: 3px;
+    background: #F3F7F5;
+    color: var(--tema-texto, #143D36);
+    font-size: 14px;
+    word-break: break-all;
+}
+
+.mc-registro__etiqueta-fija {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--tema-texto, #143D36);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* En Ingresar el botón va debajo del formulario */
+.mc-login .mc-google {
+    margin-top: 24px;
+}

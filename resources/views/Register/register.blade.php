@@ -183,6 +183,10 @@
 
                 <x-avisos />
 
+                {{-- C17 · REGISTRARSE CON GOOGLE --}}
+
+                <x-boton-google texto="Registrarme con Google" separador="o llena tus datos" :arriba="true" />
+
 
                 {{-- ================================= --}}
                 {{-- FORMULARIO DE REGISTRO --}}

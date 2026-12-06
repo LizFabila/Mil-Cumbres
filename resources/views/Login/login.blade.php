@@ -332,6 +332,11 @@
                 </form>
 
 
+                {{-- C17 · INICIAR SESIÓN CON GOOGLE --}}
+
+                <x-boton-google texto="Continuar con Google" />
+
+
                 {{-- ================================= --}}
                 {{-- REGISTRO DE USUARIOS --}}
                 {{-- ================================= --}}

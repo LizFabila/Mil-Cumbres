@@ -17,7 +17,7 @@ return [
     // Cámbiala cada vez que se modifique el texto del aviso: se guarda junto con
     // la aceptación de cada persona para saber qué versión aceptó.
     'aviso_privacidad' => [
-        'version' => '2026-11-18',
+        'version' => '2026-12-06',
     ],
 
     'contacto' => [

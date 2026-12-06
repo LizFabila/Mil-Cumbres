@@ -28,6 +28,15 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // Iniciar sesión con Google (Laravel Socialite). Las llaves van en el .env, nunca en GitHub.
+    // GOOGLE_REDIRECT_URI puede ser una ruta ("/auth/google/callback") o la dirección completa
+    // (en el servidor conviene la completa con https, por ejemplo https://milcumbres.bitbr.io/auth/google/callback).
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI', '/auth/google/callback'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
