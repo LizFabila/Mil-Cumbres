@@ -17,14 +17,13 @@ use Illuminate\View\View;
 /** C16 · Calificar una experiencia vivida. */
 class CalificacionController extends Controller
 {
-    /** Formulario para reseñar cualquier experiencia, con o sin reservación, y resumen de reseñas. */
+    /** Formulario para reseñar cualquier experiencia, con o sin reservación. */
     public function nueva(Request $request): View
     {
         return view('Calificaciones.resenas-nueva', [
             'experiencias' => Experiencia::orderBy('nombre')->get(['id_experiencia', 'nombre']),
             'etiquetas' => Calificacion::ETIQUETAS_ESTRELLAS,
             'preseleccion' => (int) $request->query('experiencia'),
-            'resumen' => Calificacion::metricas(Calificacion::query()->vigentes()),
         ]);
     }
 
@@ -38,13 +37,14 @@ class CalificacionController extends Controller
             'id_experiencia' => ['required', 'string', 'max:20'],
             'otra_experiencia' => ['nullable', 'string', 'max:120'],
             'estrellas' => ['required', 'integer', 'between:1,5'],
-            'comentario' => ['nullable', 'string', 'max:1500'],
+            'comentario' => ['required', 'string', 'max:1500'],
             'permite_publicar' => ['accepted'],
             'imagenes' => ['nullable', 'array', 'max:15'],
             'imagenes.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ], [
             'id_experiencia.required' => 'Elige la experiencia que quieres reseñar.',
             'estrellas.required' => 'Elige de 1 a 5 estrellas.',
+            'comentario.required' => 'Escribe tu comentario.',
             'permite_publicar.accepted' => 'Autoriza la publicación de tu comentario para enviar tu reseña.',
             'comentario.max' => 'El comentario puede tener hasta 1,500 caracteres.',
             'imagenes.max' => 'Puedes subir hasta 15 fotos.',
@@ -90,7 +90,7 @@ class CalificacionController extends Controller
             'id_experiencia' => $idExperiencia,
             'otra_experiencia' => $otra,
             'estrellas' => $datos['estrellas'],
-            'comentario' => filled($datos['comentario'] ?? null) ? trim($datos['comentario']) : null,
+            'comentario' => trim($datos['comentario']),
             'permite_publicar' => true,
             'estado' => 'publicada',
         ]);

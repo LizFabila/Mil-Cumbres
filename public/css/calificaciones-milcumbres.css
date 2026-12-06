@@ -799,6 +799,153 @@
     background: #fff;
 }
 
+/* Texto auxiliar, asterisco de obligatorio y ocultar visualmente */
+.mc-res-leyenda {
+    margin: 0;
+    font-size: .9rem;
+    opacity: .8;
+}
+
+.mc-res-req {
+    color: #C0392B;
+    font-weight: 700;
+}
+
+.mc-res-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mc-res-campo label,
+.mc-res-etiqueta {
+    font-weight: 600;
+}
+
+.mc-res-campo[hidden],
+.mc-res-atajo[hidden] {
+    display: none;
+}
+
+/* Enlace subrayado hacia "Otra experiencia" */
+.mc-res-atajo {
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: .92rem;
+    color: #2F5D50;
+    cursor: pointer;
+}
+
+.mc-res-atajo__otra {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+/* Calificación con estrellas */
+.mc-res-estrellas {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.mc-res-estrellas legend {
+    padding: 0;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.mc-res-estrellas__fila {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    width: max-content;
+}
+
+.mc-res-estrellas label {
+    font-size: 2.2rem;
+    line-height: 1;
+    padding: 0 3px;
+    color: #CFC8B8;
+    cursor: pointer;
+    user-select: none;
+    transition: color .12s ease, transform .12s ease;
+}
+
+/* Se iluminan la estrella tocada, las que tiene a la izquierda y la estrella bajo el cursor */
+.mc-res-estrellas label:hover,
+.mc-res-estrellas label:hover ~ label,
+.mc-res-estrellas input:checked ~ label {
+    color: #E5A11B;
+}
+
+.mc-res-estrellas label:hover {
+    transform: scale(1.1);
+}
+
+.mc-res-estrellas input:focus-visible + label {
+    outline: 2px solid #2F5D50;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.mc-res-estrellas__texto {
+    margin: 0;
+    font-size: .92rem;
+    opacity: .8;
+    min-height: 1.2em;
+}
+
+/* Fotos: botón circular con + */
+.mc-res-fotos {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    width: max-content;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.mc-res-fotos__mas {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #2F5D50;
+    color: #fff;
+    font-size: 1.7rem;
+    line-height: 1;
+    transition: transform .12s ease;
+}
+
+.mc-res-fotos:hover .mc-res-fotos__mas {
+    transform: scale(1.06);
+}
+
+.mc-res-campo:has(#res-fotos:focus-visible) .mc-res-fotos {
+    outline: 2px solid #2F5D50;
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
+.mc-res-conteo {
+    font-size: .88rem;
+    opacity: .75;
+}
+
 .mc-res-check {
     display: flex;
     gap: 8px;
@@ -810,73 +957,4 @@
     justify-self: start;
     border: 0;
     cursor: pointer;
-}
-
-/* Resumen de reseñas (arriba del formulario) */
-.mc-res-resumen {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 28px;
-    align-items: center;
-    max-width: 640px;
-    margin-bottom: 28px;
-    padding: 20px 24px;
-    border: 1px solid #E2DDD0;
-    border-radius: 14px;
-    background: #fff;
-}
-
-.mc-res-resumen__nota {
-    display: grid;
-    justify-items: center;
-    gap: 2px;
-}
-
-.mc-res-resumen__nota > strong {
-    font-size: 2.6rem;
-    line-height: 1;
-}
-
-.mc-res-resumen__estrellas {
-    color: #E5A11B;
-    letter-spacing: 2px;
-}
-
-.mc-res-resumen__nota small {
-    opacity: .6;
-}
-
-.mc-res-resumen__barras {
-    display: grid;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.mc-res-resumen__barras li {
-    display: grid;
-    grid-template-columns: 14px minmax(0, 1fr) 36px;
-    gap: 10px;
-    align-items: center;
-    font-size: .85rem;
-}
-
-.mc-res-resumen__pista {
-    height: 8px;
-    border-radius: 99px;
-    background: #ECE8DC;
-    overflow: hidden;
-}
-
-.mc-res-resumen__pista i {
-    display: block;
-    height: 100%;
-    background: #E5A11B;
-}
-
-@media (max-width: 560px) {
-    .mc-res-resumen {
-        grid-template-columns: 1fr;
-    }
 }
