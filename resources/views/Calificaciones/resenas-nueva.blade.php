@@ -24,36 +24,17 @@
     <section class="mc-cal-cuerpo">
         <div class="mc-cal-contenedor">
 
-            @if ($resumen['total'])
-                <section class="mc-res-resumen" aria-label="Resumen de reseñas">
-                    <div class="mc-res-resumen__nota">
-                        <strong>{{ number_format($resumen['promedio'], 1, ',', '') }}</strong>
-                        <span class="mc-res-resumen__estrellas" aria-label="{{ number_format($resumen['promedio'], 1, ',', '') }} de 5 estrellas">
-                            {{ str_repeat('★', (int) round($resumen['promedio'])) }}{{ str_repeat('☆', 5 - (int) round($resumen['promedio'])) }}
-                        </span>
-                        <small>({{ $resumen['total'] }})</small>
-                    </div>
-                    <ul class="mc-res-resumen__barras">
-                        @foreach ([5, 4, 3, 2, 1] as $n)
-                            @php $cantidad = $resumen['distribucion'][$n] ?? 0; @endphp
-                            <li>
-                                <span>{{ $n }}</span>
-                                <span class="mc-res-resumen__pista"><i style="width: {{ round($cantidad / $resumen['total'] * 100) }}%"></i></span>
-                                <span>{{ $cantidad }}</span>
-                            </li>
-                        @endforeach
-                    </ul>
-                </section>
-            @endif
-
             <x-avisos />
 
             <form method="POST" action="{{ route('resenas.store') }}" class="mc-res-form" enctype="multipart/form-data" novalidate>
                 @csrf
 
-                <label class="mc-res-campo">
-                    <span>Experiencia</span>
-                    <select name="id_experiencia" id="res-experiencia" required>
+                <p class="mc-res-leyenda"><span class="mc-res-req" aria-hidden="true">*</span> Campos obligatorios</p>
+
+                {{-- Experiencia del catálogo u otra escrita a mano --}}
+                <div class="mc-res-campo">
+                    <label for="res-experiencia">Experiencia <span class="mc-res-req" aria-hidden="true">*</span></label>
+                    <select id="res-experiencia" name="id_experiencia" required>
                         <option value="">Elige una experiencia</option>
                         @foreach ($experiencias as $exp)
                             <option value="{{ $exp->id_experiencia }}"
@@ -63,38 +44,50 @@
                         @endforeach
                         <option value="otra" @selected(old('id_experiencia') === 'otra')>Otra experiencia…</option>
                     </select>
-                </label>
+                    <button type="button" id="res-atajo-otra" class="mc-res-atajo" @if (old('id_experiencia') === 'otra') hidden @endif>
+                        ¿No está tu experiencia en la lista? <span class="mc-res-atajo__otra">Otra experiencia</span>
+                    </button>
+                </div>
 
-                <label class="mc-res-campo" id="res-otra" @if (old('id_experiencia') !== 'otra') hidden @endif>
-                    <span>Nombre de la experiencia</span>
-                    <input type="text" name="otra_experiencia" maxlength="120" value="{{ old('otra_experiencia') }}">
-                </label>
+                <div class="mc-res-campo" id="res-otra" @if (old('id_experiencia') !== 'otra') hidden @endif>
+                    <label for="res-otra-nombre">Nombre de la experiencia <span class="mc-res-req" aria-hidden="true">*</span></label>
+                    <input id="res-otra-nombre" type="text" name="otra_experiencia" maxlength="120" value="{{ old('otra_experiencia') }}">
+                </div>
 
-                <label class="mc-res-campo">
-                    <span>Calificación</span>
-                    <select name="estrellas" required>
-                        <option value="">Elige de 1 a 5</option>
+                {{-- Calificación: cinco estrellas. Se muestran en orden inverso para que el relleno vaya de izquierda a derecha. --}}
+                <fieldset class="mc-res-estrellas">
+                    <legend>Calificación <span class="mc-res-req" aria-hidden="true">*</span></legend>
+                    <div class="mc-res-estrellas__fila">
                         @foreach ([5, 4, 3, 2, 1] as $n)
-                            <option value="{{ $n }}" @selected((int) old('estrellas') === $n)>
-                                {{ $n }} · {{ $etiquetas[$n] }}
-                            </option>
+                            <input type="radio" name="estrellas" id="res-est-{{ $n }}" value="{{ $n }}" class="mc-res-sr" required
+                                @checked((int) old('estrellas') === $n)>
+                            <label for="res-est-{{ $n }}" data-texto="{{ $n }} · {{ $etiquetas[$n] }}" title="{{ $n }} · {{ $etiquetas[$n] }}">
+                                <span class="mc-res-sr">{{ $n }} {{ $n === 1 ? 'estrella' : 'estrellas' }}</span>★
+                            </label>
                         @endforeach
-                    </select>
-                </label>
+                    </div>
+                    <p class="mc-res-estrellas__texto" id="res-est-texto" aria-live="polite"></p>
+                </fieldset>
 
-                <label class="mc-res-campo">
-                    <span>Comentario <small>(opcional)</small></span>
-                    <textarea name="comentario" rows="5" maxlength="1500">{{ old('comentario') }}</textarea>
-                </label>
+                <div class="mc-res-campo">
+                    <label for="res-comentario">Comentario <span class="mc-res-req" aria-hidden="true">*</span></label>
+                    <textarea id="res-comentario" name="comentario" rows="5" maxlength="1500" required>{{ old('comentario') }}</textarea>
+                </div>
 
-                <label class="mc-res-campo">
-                    <span>Fotos <small>(opcional, hasta 15 · JPG, PNG o WEBP)</small></span>
-                    <input type="file" name="imagenes[]" accept="image/jpeg,image/png,image/webp" multiple>
-                </label>
+                {{-- Fotos: botón circular con + junto al texto; el input real va oculto pero accesible por teclado --}}
+                <div class="mc-res-campo">
+                    <span class="mc-res-etiqueta">Fotos <small>(opcional)</small></span>
+                    <input id="res-fotos" type="file" name="imagenes[]" class="mc-res-sr" accept="image/jpeg,image/png,image/webp" multiple>
+                    <label for="res-fotos" class="mc-res-fotos">
+                        <span class="mc-res-fotos__mas" aria-hidden="true">+</span>
+                        <span>Agregar Fotos</span>
+                    </label>
+                    <small id="res-fotos-conteo" class="mc-res-conteo" aria-live="polite">Hasta 15 fotos · JPG, PNG o WEBP · 5 MB cada una</small>
+                </div>
 
                 <label class="mc-res-check">
                     <input type="checkbox" name="permite_publicar" value="1" required @checked(old('permite_publicar'))>
-                    <span>Autorizo que mi comentario se publique en el sitio.</span>
+                    <span>Autorizo que mi comentario se publique en el sitio. <span class="mc-res-req" aria-hidden="true">*</span></span>
                 </label>
 
                 <button type="submit" class="mc-cal-invita__boton mc-res-enviar">Publicar reseña</button>
@@ -108,11 +101,48 @@
 @push('scripts')
     <script>
         (function () {
+            // Experiencia: "Otra" muestra y exige el nombre; el atajo subrayado hace lo mismo.
             var sel = document.getElementById('res-experiencia');
             var otra = document.getElementById('res-otra');
-            function alternar() { otra.hidden = sel.value !== 'otra'; }
+            var otraInput = document.getElementById('res-otra-nombre');
+            var atajo = document.getElementById('res-atajo-otra');
+            function alternar() {
+                var esOtra = sel.value === 'otra';
+                otra.hidden = !esOtra;
+                atajo.hidden = esOtra;
+                otraInput.required = esOtra;
+            }
             sel.addEventListener('change', alternar);
+            atajo.addEventListener('click', function () {
+                sel.value = 'otra';
+                alternar();
+                otraInput.focus();
+            });
             alternar();
+
+            // Estrellas: muestra el texto de la calificación elegida.
+            var estrellas = document.querySelectorAll('.mc-res-estrellas input[name="estrellas"]');
+            var texto = document.getElementById('res-est-texto');
+            function pintarTexto() {
+                var marcada = document.querySelector('.mc-res-estrellas input[name="estrellas"]:checked');
+                texto.textContent = marcada ? marcada.nextElementSibling.getAttribute('data-texto') : 'Toca una estrella para calificar';
+            }
+            estrellas.forEach(function (r) { r.addEventListener('change', pintarTexto); });
+            pintarTexto();
+
+            // Fotos: cuenta las elegidas y avisa si pasan de 15.
+            var fotos = document.getElementById('res-fotos');
+            var conteo = document.getElementById('res-fotos-conteo');
+            fotos.addEventListener('change', function () {
+                var n = fotos.files.length;
+                if (n > 15) {
+                    conteo.textContent = 'Elegiste ' + n + ' fotos. El máximo es 15; quita algunas.';
+                } else if (n) {
+                    conteo.textContent = n + (n === 1 ? ' foto seleccionada' : ' fotos seleccionadas');
+                } else {
+                    conteo.textContent = 'Hasta 15 fotos · JPG, PNG o WEBP · 5 MB cada una';
+                }
+            });
         })();
     </script>
 @endpush

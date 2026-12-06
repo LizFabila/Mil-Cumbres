@@ -478,7 +478,7 @@
     {{-- RESEÑAS (solo opiniones reales y publicadas) --}}
     {{-- ======================================= --}}
 
-    <section class="ini2-resenas" aria-labelledby="ini2-resenas-titulo">
+    <section class="ini2-resenas" aria-label="Opiniones de quienes nos visitan">
         <div class="contenedor">
 
             <div class="ini2-cabecera" data-ini2>
@@ -486,8 +486,29 @@
                     <span class="inicio-kicker__linea"></span>
                     Opiniones
                 </span>
-                <h2 id="ini2-resenas-titulo">Lo que dicen <em>quienes nos visitan</em></h2>
             </div>
+
+            @if ($resumenResenas['total'])
+                <section class="ini2-resumen" aria-label="Resumen de reseñas">
+                    <div class="ini2-resumen__nota">
+                        <strong>{{ number_format($resumenResenas['promedio'], 1, ',', '') }}</strong>
+                        <span class="ini2-resumen__estrellas" aria-label="{{ number_format($resumenResenas['promedio'], 1, ',', '') }} de 5 estrellas">
+                            {{ str_repeat('★', (int) round($resumenResenas['promedio'])) }}{{ str_repeat('☆', 5 - (int) round($resumenResenas['promedio'])) }}
+                        </span>
+                        <small>{{ $resumenResenas['total'] }} {{ $resumenResenas['total'] === 1 ? 'reseña' : 'reseñas' }}</small>
+                    </div>
+                    <ul class="ini2-resumen__barras">
+                        @foreach ([5, 4, 3, 2, 1] as $n)
+                            @php $cantidad = $resumenResenas['distribucion'][$n] ?? 0; @endphp
+                            <li>
+                                <span>{{ $n }}</span>
+                                <span class="ini2-resumen__pista"><i style="width: {{ round($cantidad / $resumenResenas['total'] * 100) }}%"></i></span>
+                                <span>{{ $cantidad }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </section>
+            @endif
 
             @if ($resenas->isNotEmpty())
                 <div class="ini2-resenas__grid">
@@ -507,6 +528,10 @@
                                 </strong>
                                 @if ($resena->experiencia?->nombre ?? ($resena->otra_experiencia ?? null))
                                     <span>{{ $resena->experiencia?->nombre ?? $resena->otra_experiencia }}</span>
+                                @endif
+                                @php $cuando = $resena->created_at ? \Carbon\Carbon::parse($resena->created_at)->locale('es') : null; @endphp
+                                @if ($cuando)
+                                    <time datetime="{{ $cuando->toIso8601String() }}" title="{{ $cuando->isoFormat('D [de] MMMM [de] YYYY') }}">{{ $cuando->diffForHumans() }}</time>
                                 @endif
                                 @if (($resena->imagenes ?? collect())->isNotEmpty())
                                     <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
@@ -529,104 +554,6 @@
     </section>
 
 
-    {{-- ======================================= --}}
-    {{-- CÓMO RESERVAR --}}
-    {{-- ======================================= --}}
-
-    <section class="inicio-pasos">
-
-        <div class="contenedor">
-
-            <div class="inicio-pasos__encabezado" data-reveal>
-
-                <span class="inicio-kicker">
-                    <span class="inicio-kicker__linea"></span>
-                    PLANEA TU EXPERIENCIA
-                </span>
-
-                <h2>
-                    Tu próxima aventura
-                    <em>está más cerca.</em>
-                </h2>
-
-                <p>
-                    Reservar una experiencia en Mil Cumbres
-                    es sencillo. Solo sigue estos pasos.
-                </p>
-
-            </div>
-
-            <div class="inicio-pasos__grid">
-
-                <div class="inicio-paso" data-reveal style="--retardo: 0ms">
-
-                    <figure class="inicio-paso__foto">
-                        <img src="{{ config('milcumbres.imagenes.pasos.explora') }}"
-                             alt="Paisaje de Valle de Bravo para elegir experiencia" loading="lazy">
-                    </figure>
-
-
-                    <div class="inicio-paso__icono"
-                         aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
-
-                    <h3>Explora y elige</h3>
-
-                    <p>
-                        Conoce nuestras experiencias
-                        y selecciona las actividades
-                        que más te interesen.
-                    </p>
-
-                </div>
-
-                <div class="inicio-paso" data-reveal style="--retardo: 140ms">
-
-                    <figure class="inicio-paso__foto">
-                        <img src="{{ config('milcumbres.imagenes.pasos.solicita') }}"
-                             alt="Paisaje de Valle de Bravo para solicitar fecha" loading="lazy">
-                    </figure>
-
-
-                    <div class="inicio-paso__icono"
-                         aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M8 17h2"/></svg></div>
-
-                    <h3>Solicita tu fecha</h3>
-
-                    <p>
-                        Indica cuándo deseas visitarnos
-                        y cuántas personas participarán.
-                        Confirmaremos la disponibilidad.
-                    </p>
-
-                </div>
-
-                <div class="inicio-paso" data-reveal style="--retardo: 280ms">
-
-                    <figure class="inicio-paso__foto">
-                        <img src="{{ config('milcumbres.imagenes.pasos.confirma') }}"
-                             alt="Personas disfrutando una actividad al aire libre" loading="lazy">
-                    </figure>
-
-
-                    <div class="inicio-paso__icono"
-                         aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></div>
-
-                    <h3>Confirma y disfruta</h3>
-
-                    <p>
-                        Una vez confirmada tu solicitud,
-                        registra tu pago y prepárate
-                        para vivir la experiencia.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-        </div>
-
-    </section>
 
 
 

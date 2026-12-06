@@ -36,23 +36,28 @@ class InicioController extends Controller
         // Tarjetas de «Servicios», en el orden de la página (imagen editable desde el panel).
         $servicios = ServicioInicio::ordenados();
 
+        // Resumen de todas las reseñas publicadas (se calcula en cada visita, así que se actualiza solo).
+        $resumenResenas = \App\Models\Calificacion::metricas(\App\Models\Calificacion::publicadas());
+
         $esEjemplo = false;
 
         if ($resenas->isEmpty() && config('milcumbres.resenas_ejemplo')) {
             $esEjemplo = true;
             $resenas = collect([
-                [5, 'Una mañana increíble. El guía nos enseñó a identificar cada especie y el ritmo fue perfecto para disfrutar sin prisa.', 'Ana', 'M.', 'Aviturismo guiado'],
-                [5, 'Salí renovado. Se siente auténtico, con respeto por el lugar y por la gente que lo cuida.', 'Luis', 'R.', 'Temazcal tradicional'],
-                [4, 'Muy bien organizado, desde la reservación hasta el recorrido. Repetiría con mi familia.', 'Sofía', 'G.', 'Sendero del bosque de niebla'],
+                [5, 'Una mañana increíble. El guía nos enseñó a identificar cada especie y el ritmo fue perfecto para disfrutar sin prisa.', 'Ana', 'M.', 'Aviturismo guiado', 2],
+                [5, 'Salí renovado. Se siente auténtico, con respeto por el lugar y por la gente que lo cuida.', 'Luis', 'R.', 'Temazcal tradicional', 9],
+                [4, 'Muy bien organizado, desde la reservación hasta el recorrido. Repetiría con mi familia.', 'Sofía', 'G.', 'Sendero del bosque de niebla', 40],
             ])->map(fn ($r) => (object) [
                 'estrellas' => $r[0],
                 'comentario' => $r[1],
                 'persona' => (object) ['nombre' => $r[2], 'ap' => $r[3]],
-                'experiencia' => (object) ['nombre' => $r[4]]
+                'experiencia' => (object) ['nombre' => $r[4]],
+                'created_at' => now()->subDays($r[5]),
+                'imagenes' => collect(),
             ]);
         }
 
-        return view('inicio', compact('tipos', 'destacadas', 'carrusel', 'resenas', 'esEjemplo', 'servicios'));
+        return view('inicio', compact('tipos', 'destacadas', 'carrusel', 'resenas', 'resumenResenas', 'esEjemplo', 'servicios'));
     }
 
     /** C13 · Nuestro modelo */
