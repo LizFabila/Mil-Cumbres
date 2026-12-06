@@ -134,6 +134,13 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::put('/servicios-inicio/{servicio}', [Admin\ServicioInicioController::class, 'update'])->name('servicios.update');
     Route::put('/servicios-inicio/{servicio}/textos', [Admin\ServicioInicioController::class, 'textos'])->name('servicios.textos');
 
+    // Temporadas: textos del riel naranja debajo de la barra superior (solo texto).
+    Route::get('/temporadas', [Admin\TemporadaController::class, 'index'])->name('temporadas.index');
+    Route::post('/temporadas', [Admin\TemporadaController::class, 'store'])->name('temporadas.store');
+    Route::put('/temporadas/{temporada}', [Admin\TemporadaController::class, 'update'])->name('temporadas.update');
+    Route::patch('/temporadas/{temporada}/activa', [Admin\TemporadaController::class, 'activa'])->name('temporadas.activa');
+    Route::delete('/temporadas/{temporada}', [Admin\TemporadaController::class, 'destroy'])->name('temporadas.destroy');
+
     Route::get('/opiniones', [Admin\CalificacionController::class, 'index'])->name('calificaciones.index');       // A11
     Route::get('/opiniones/qr', [Admin\CalificacionController::class, 'qr'])->name('calificaciones.qr');         // QR del enlace de reseñas
     Route::patch('/opiniones/{calificacion}/estado', [Admin\CalificacionController::class, 'estado'])->name('calificaciones.estado');

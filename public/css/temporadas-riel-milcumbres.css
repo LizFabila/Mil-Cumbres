@@ -1,0 +1,81 @@
+/* Riel de temporadas: franja debajo de la barra superior con textos que corren de derecha a izquierda.
+   El color sale del acento de la paleta activa, el mismo naranja de los botones («Reservar», «Ofertas»). */
+.temporadas-riel {
+    background: var(--tema-accion, #F2841F);
+    color: var(--tema-sobre-accion, #fff);
+    z-index: 1090; /* debajo de la barra superior (z-index 1100) */
+    font-family: 'Public Sans', system-ui, sans-serif;
+}
+
+/* Se queda pegada justo debajo de la barra superior al deslizar la página.
+   La distancia (--temporadas-top) la calcula temporadas-riel.js con la altura real de la barra. */
+body > .temporadas-riel {
+    position: sticky;
+    top: var(--temporadas-top, 0px);
+}
+
+/* Con el riel lateral de experiencias (escritorio), el texto empieza a la derecha de su botón. */
+@media (min-width: 900px) {
+    body:has(.hero-menu--fijo) .temporadas-riel {
+        padding-left: 76px;
+    }
+}
+
+.temporadas-riel__ventana {
+    overflow: hidden;
+    height: 36px;
+    display: flex;
+    align-items: center;
+}
+
+.temporadas-riel__pista {
+    display: flex;
+    width: max-content;
+    animation: temporadas-desliza var(--temporadas-duracion, 60s) linear infinite;
+    will-change: transform;
+}
+
+.temporadas-riel:hover .temporadas-riel__pista {
+    animation-play-state: paused;
+}
+
+.temporadas-riel__grupo {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.temporadas-riel__item {
+    white-space: nowrap;
+    padding: 0 1.25rem;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.temporadas-riel__item::after {
+    content: '•';
+    margin-left: 2.5rem;
+    opacity: .75;
+}
+
+@keyframes temporadas-desliza {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .temporadas-riel__pista {
+        animation: none;
+    }
+}
+
+@media (max-width: 599px) {
+    .temporadas-riel__ventana {
+        height: 32px;
+    }
+
+    .temporadas-riel__item {
+        font-size: 11px;
+    }
+}

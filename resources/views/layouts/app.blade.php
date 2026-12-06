@@ -39,6 +39,7 @@
         <link rel="stylesheet" href="{{ \App\Support\Temas::hoja('inicio-menu-hero.css') }}">
         <link rel="stylesheet" href="{{ \App\Support\Temas::hoja('riel-experiencias-milcumbres.css') }}">
     @endunless
+    <link rel="stylesheet" href="{{ \App\Support\Temas::hoja('temporadas-riel-milcumbres.css') }}">
     {!! \App\Support\Temas::etiqueta() !!}
 
     @stack('estilos')
@@ -497,6 +498,9 @@
 
 </header>
 
+{{-- Riel de temporadas: franja naranja con los textos que escribe el administrador (Admin › Temporadas). --}}
+<x-riel-temporadas :textos="$textosTemporada ?? collect()" />
+
 @unless ($__env->hasSection('sin-riel'))
     <x-riel-experiencias :grupos="$rielGrupos ?? collect()" />
 @endunless
@@ -547,6 +551,8 @@
 <script src="{{ asset('js/acentos-milcumbres.js') }}" defer></script>
 <script src="{{ asset('js/ofertas-milcumbres.js') }}" defer></script>
 <script src="{{ asset('js/riel-experiencias.js') }}?v={{ @filemtime(public_path('js/riel-experiencias.js')) }}" defer></script>
+
+<script src="{{ asset('js/temporadas-riel.js') }}?v={{ @filemtime(public_path('js/temporadas-riel.js')) }}" defer></script>
 
 @stack('scripts')
 
