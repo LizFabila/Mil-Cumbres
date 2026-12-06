@@ -36,6 +36,7 @@
         request()->routeIs('admin.usuarios.*') => 'Usuarios',
         request()->routeIs('admin.apariencia.*') => 'Apariencia',
         request()->routeIs('admin.servicios.*') => 'Servicios de inicio',
+        request()->routeIs('admin.temporadas.*') => 'Temporadas',
         request()->routeIs('admin.calificaciones.*') => 'Opiniones',
         request()->routeIs('admin.ofertas.*') => 'Ofertas',
         default => 'Administración',
@@ -129,6 +130,10 @@
                     <a href="{{ route('admin.servicios.index') }}" @class(['mc-adm-nav__link', 'is-active' => request()->routeIs('admin.servicios.*')])>
                         <span class="mc-adm-nav__icon" aria-hidden="true"><svg><use href="#mc-i-leaf"/></svg></span>
                         <span class="mc-adm-nav__name">Servicios de inicio</span>
+                    </a>
+                    <a href="{{ route('admin.temporadas.index') }}" @class(['mc-adm-nav__link', 'is-active' => request()->routeIs('admin.temporadas.*')])>
+                        <span class="mc-adm-nav__icon" aria-hidden="true"><svg><use href="#mc-i-calendar"/></svg></span>
+                        <span class="mc-adm-nav__name">Temporadas</span>
                     </a>
                 </div>
             </section>

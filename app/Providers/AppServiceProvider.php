@@ -40,6 +40,9 @@ class AppServiceProvider extends ServiceProvider
                 ->sortBy(fn ($o) => $o->termina)
                 ->values());
 
+            // Textos de temporada para el riel naranja debajo de la barra superior (solo los activos, en orden).
+            $vista->with('textosTemporada', \App\Models\Temporada::activos());
+
             // Experiencias con horario, agrupadas por tipo, para el riel lateral.
             $vista->with('rielGrupos', \App\Models\Experiencia::with(['zona', 'zonas', 'catalogo', 'disponibilidades'])
                 ->whereHas('disponibilidades')
