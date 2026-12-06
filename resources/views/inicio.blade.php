@@ -357,20 +357,13 @@
         </div>
 
         <div class="ini2-carrusel" data-ini2-carrusel="galeria" tabindex="0" aria-label="Galería de fotos">
-            @foreach ([
-                ['g1', 'Observación de aves en el bosque'],
-                ['g2', 'Una pausa entre senderos'],
-                ['g3', 'Viajero, con la camiseta de Mil Cumbres'],
-                ['g4', 'Explicación del paisaje en campo'],
-                ['g5', 'Un día de río'],
-                ['g6', 'Frutos del bosque'],
-                ['g7', 'Flores silvestres del bosque'],
-                ['g8', 'Registro de lo que encontramos'],
-                ['g9', 'Observación de cerca'],
-            ] as [$archivo, $texto])
-                <figure class="ini2-carrusel__foto">
-                    <img src="{{ asset('img/galeria/'.$archivo.'.jpg') }}" alt="{{ $texto }}" loading="lazy" decoding="async">
-                </figure>
+            {{-- Fotos editables desde el panel «Contenido de inicio» --}}
+            @foreach (\App\Models\ContenidoInicio::de('galeria') as $foto)
+                @if ($foto->url_imagen)
+                    <figure class="ini2-carrusel__foto">
+                        <img src="{{ $foto->url_imagen }}" alt="{{ $foto->titulo }}" loading="lazy" decoding="async">
+                    </figure>
+                @endif
             @endforeach
         </div>
     </section>
@@ -389,24 +382,25 @@
             </div>
 
             <div class="ini2-equipo__grid">
-                @foreach ([
-                    ['Guía 1', 'Resumen del guía: experiencia, recorridos que acompaña y lo que más disfruta compartir del territorio.'],
-                    ['Guía 2', 'Resumen del guía: experiencia, recorridos que acompaña y lo que más disfruta compartir del territorio.'],
-                    ['Guía 3', 'Resumen del guía: experiencia, recorridos que acompaña y lo que más disfruta compartir del territorio.'],
-                    ['Guía 4', 'Resumen del guía: experiencia, recorridos que acompaña y lo que más disfruta compartir del territorio.'],
-                ] as [$nombre, $resumen])
+                {{-- Nombres, resúmenes y fotos editables desde el panel «Contenido de inicio» --}}
+                @foreach (\App\Models\ContenidoInicio::de('guias') as $guia)
                     <article class="ini2-miembro ini2-elevable" data-ini2 style="--retardo: {{ $loop->index * 110 }}ms">
-                        {{-- Espacio para la foto del guía; agrega aquí un <img> cuando la tengas. --}}
-                        <div class="ini2-miembro__foto ini2-miembro__foto--vacia" aria-hidden="true">
-                            {{-- Símbolo de imagen: indica que aquí va la foto. Quítalo al poner el <img>. --}}
-                            <svg class="ini2-miembro__icono-foto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="4" width="18" height="16" rx="2.5"/>
-                                <circle cx="8.5" cy="9.5" r="1.8"/>
-                                <path d="M21 16l-5.2-5.2a1 1 0 0 0-1.4 0L5 20"/>
-                            </svg>
-                        </div>
-                        <h3>{{ $nombre }}</h3>
-                        <p>{{ $resumen }}</p>
+                        @if ($guia->url_imagen)
+                            <div class="ini2-miembro__foto">
+                                <img src="{{ $guia->url_imagen }}" alt="{{ $guia->titulo }}, guía de Mil Cumbres" loading="lazy" decoding="async">
+                            </div>
+                        @else
+                            {{-- Sin foto todavía: se muestra el espacio con el símbolo de imagen --}}
+                            <div class="ini2-miembro__foto ini2-miembro__foto--vacia" aria-hidden="true">
+                                <svg class="ini2-miembro__icono-foto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+                                    <circle cx="8.5" cy="9.5" r="1.8"/>
+                                    <path d="M21 16l-5.2-5.2a1 1 0 0 0-1.4 0L5 20"/>
+                                </svg>
+                            </div>
+                        @endif
+                        <h3>{{ $guia->titulo }}</h3>
+                        <p>{{ $guia->texto }}</p>
                     </article>
                 @endforeach
             </div>
@@ -427,19 +421,24 @@
             </div>
 
             <div class="ini2-equipo__grid">
-                @foreach ([
-                    ['Guías naturalistas', 'Acompañan los recorridos, enseñan a observar la fauna y la flora, y cuidan al grupo en el sendero.', 'guia'],
-                    ['Anfitriones', 'Reciben a cada visitante y procuran que su experiencia sea cómoda y memorable.', 'anfitrion'],
-                    ['Coordinación', 'Organizan horarios, cupos y detalles para que cada reservación salga como se planeó.', 'coordinacion'],
-                    ['Consultoría regenerativa', 'Acompañan a organizaciones y comunidades que quieren crecer con respeto al territorio.', 'consultoria'],
-                ] as [$rol, $descripcion, $foto])
+                {{-- Roles, descripciones y fotos editables desde el panel «Contenido de inicio» --}}
+                @foreach (\App\Models\ContenidoInicio::de('equipo') as $miembro)
                     <article class="ini2-miembro ini2-elevable" data-ini2 style="--retardo: {{ $loop->index * 110 }}ms">
-                        {{-- Foto de referencia; se puede sustituir por la foto real del integrante. --}}
-                        <div class="ini2-miembro__foto">
-                            <img src="{{ asset('img/equipo/'.$foto.'.jpg') }}" alt="{{ $rol }} de Mil Cumbres" loading="lazy" decoding="async">
-                        </div>
-                        <h3>{{ $rol }}</h3>
-                        <p>{{ $descripcion }}</p>
+                        @if ($miembro->url_imagen)
+                            <div class="ini2-miembro__foto">
+                                <img src="{{ $miembro->url_imagen }}" alt="{{ $miembro->titulo }} de Mil Cumbres" loading="lazy" decoding="async">
+                            </div>
+                        @else
+                            <div class="ini2-miembro__foto ini2-miembro__foto--vacia" aria-hidden="true">
+                                <svg class="ini2-miembro__icono-foto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+                                    <circle cx="8.5" cy="9.5" r="1.8"/>
+                                    <path d="M21 16l-5.2-5.2a1 1 0 0 0-1.4 0L5 20"/>
+                                </svg>
+                            </div>
+                        @endif
+                        <h3>{{ $miembro->titulo }}</h3>
+                        <p>{{ $miembro->texto }}</p>
                     </article>
                 @endforeach
             </div>
@@ -447,19 +446,22 @@
             <div class="ini2-colaboradores" data-ini2>
                 <h3>Colaboradores</h3>
                 <p>Trabajamos con guías locales, comunidades de la región y especialistas en conservación para que cada experiencia tenga respaldo.</p>
-                {{-- Logos de colaboradores: reemplaza cada bloque por <img src="..." alt="Nombre del colaborador"> --}}
-                <div class="ini2-logos">
-                    @foreach ([
-                    ['FOCEN', 'focen.png'], ['National Geographic', 'nationalgeographic.png'], ['Holcim', 'holcim.png'], ['Takeda', 'takeda.png'],
-                    ['FMCN', 'fmcn.png'], ['Common', 'common.png'], ['VTEX', 'vtex.png'], ['Traxion', 'traxion.png'],
-                    ['Mayer Brown', 'mayer-brown.png'], ['Colaborador', 'emblema.png'], ['Heartland', 'heartland.png'], ['Paynet by Openpay', 'paynet.png'],
-                    ['Global Water Watch México', 'global-water-watch.png'], ['Fundación Azteca', 'fundacion-azteca.png'], ['Lincoln', 'lincoln.png'], ['Essity', 'essity.png'],
-                ] as $colaborador)
-                    <div class="ini2-logo">
-                        <img src="{{ asset('img/colaboradores/'.$colaborador[1]) }}" alt="{{ $colaborador[0] }}" loading="lazy" decoding="async">
-                    </div>
+                {{-- Logos editables desde el panel «Contenido de inicio», separados en clientes y aliados --}}
+                @foreach (['clientes' => 'Nuestros clientes', 'aliados' => 'Nuestros aliados'] as $grupo => $tituloGrupo)
+                    @php $logos = \App\Models\ContenidoInicio::de($grupo)->filter(fn ($l) => $l->url_imagen); @endphp
+                    @if ($logos->isNotEmpty())
+                        <div class="ini2-colaboradores__grupo">
+                            <h4 class="ini2-colaboradores__subtitulo">{{ $tituloGrupo }}</h4>
+                            <div class="ini2-logos">
+                                @foreach ($logos as $logo)
+                                    <div class="ini2-logo">
+                                        <img src="{{ $logo->url_imagen }}" alt="{{ $logo->titulo }}" loading="lazy" decoding="async">
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
                 @endforeach
-                </div>
             </div>
 
         </div>

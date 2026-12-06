@@ -144,6 +144,13 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::put('/quienes-somos/{clave}', [Admin\ServicioInicioController::class, 'quienesSomos'])
         ->whereIn('clave', ['mision', 'valores'])->name('quienes.update');
 
+    // Contenido de inicio: galería, guías, equipo, clientes y aliados
+    Route::get('/contenido-inicio', [Admin\ContenidoInicioController::class, 'index'])->name('contenido.index');
+    Route::post('/contenido-inicio/{seccion}', [Admin\ContenidoInicioController::class, 'store'])
+        ->whereIn('seccion', ['galeria', 'guias', 'equipo', 'clientes', 'aliados'])->name('contenido.store');
+    Route::put('/contenido-inicio/elemento/{contenido}', [Admin\ContenidoInicioController::class, 'update'])->name('contenido.update');
+    Route::delete('/contenido-inicio/elemento/{contenido}', [Admin\ContenidoInicioController::class, 'destroy'])->name('contenido.destroy');
+
     // Temporadas: textos del riel naranja debajo de la barra superior (solo texto).
     Route::get('/temporadas', [Admin\TemporadaController::class, 'index'])->name('temporadas.index');
     Route::post('/temporadas', [Admin\TemporadaController::class, 'store'])->name('temporadas.store');
