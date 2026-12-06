@@ -18,5 +18,3 @@
     border-color: var(--tema-accion-hover) !important;
 }
 
-/* Tarjeta «Valores» de Inicio: su naranja propio se oscurece para leerse sobre blanco */
-.ini2-paso-card--valores h3 { color: var(--tema-secundario) !important; }

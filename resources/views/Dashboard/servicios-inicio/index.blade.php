@@ -75,5 +75,31 @@
         @endforeach
     </ul>
 
+
+    <section class="mc-svi__quienes" aria-labelledby="quienes-encabezado">
+        <header class="mc-svi__cabecera">
+            <span class="mc-svi__eyebrow">CONTENIDO · INICIO</span>
+            <h2 id="quienes-encabezado">¿Quiénes <em>somos?</em></h2>
+            <p>Edita el texto de cada tarjeta. Los títulos son fijos. En Valores, escribe un valor por línea.</p>
+        </header>
+
+        <ul class="mc-svi__lista">
+            @foreach ($quienes as $clave => $item)
+                <li class="mc-svi__item">
+                    <div class="mc-svi__form mc-svi__textos">
+                        <p class="mc-svi__titulo-fijo"><strong>{{ \App\Models\QuienesSomos::TITULOS[$clave] }}</strong> <small>· título fijo</small></p>
+                        <form method="POST" action="{{ route('admin.quienes.update', $clave) }}">
+                            @csrf
+                            @method('PUT')
+                            <label for="quienes-texto-{{ $clave }}">{{ $clave === 'valores' ? 'Valores, uno por línea (máx. 600 caracteres)' : 'Texto (máx. 600 caracteres)' }}</label>
+                            <textarea name="texto" id="quienes-texto-{{ $clave }}" rows="{{ $clave === 'valores' ? 6 : 4 }}" maxlength="600" required>{{ $clave === 'valores' ? implode("\n", $item->lineas()) : $item->texto }}</textarea>
+                            <button type="submit" class="mc-svi__boton">Guardar texto</button>
+                        </form>
+                    </div>
+                </li>
+            @endforeach
+        </ul>
+    </section>
+
 </div>
 @endsection

@@ -247,36 +247,28 @@
             <div class="ini2-cabecera" data-ini2>
             </div>
 
+            @php $quienes = \App\Models\QuienesSomos::porClave(); @endphp
+
             <div class="ini2-pasos-tarjetas">
                 <article class="ini2-paso-card ini2-paso-card--mision ini2-elevable" data-ini2 style="--retardo: 0ms">
                     <div class="ini2-paso-card__cabecera" aria-hidden="true"></div>
                     <span class="ini2-paso-card__icono" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>
                     </span>
-                    <h3>Misión</h3>
-                    <p>Conectar a las personas con el territorio a través de experiencias auténticas que cuidan la naturaleza y benefician a la comunidad.</p>
+                    <h3>Dirección de viaje</h3>
+                    <p>{{ $quienes['mision']->texto }}</p>
                 </article>
 
-                <article class="ini2-paso-card ini2-paso-card--vision ini2-elevable" data-ini2 style="--retardo: 450ms">
-                    <div class="ini2-paso-card__cabecera" aria-hidden="true"></div>
-                    <span class="ini2-paso-card__icono" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                    </span>
-                    <h3>Visión</h3>
-                    <p>Ser un referente de turismo regenerativo, donde viajar ayude a restaurar el entorno y fortalezca a quienes lo habitan.</p>
-                </article>
-
-                <article class="ini2-paso-card ini2-paso-card--valores ini2-elevable" data-ini2 style="--retardo: 900ms">
+                <article class="ini2-paso-card ini2-paso-card--valores ini2-elevable" data-ini2 style="--retardo: 450ms">
                     <div class="ini2-paso-card__cabecera" aria-hidden="true"></div>
                     <span class="ini2-paso-card__icono" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.5 12 13 13 12"/></svg>
                     </span>
                     <h3>Valores</h3>
                     <ul class="ini2-paso-card__lista">
-                        <li>Respeto a la naturaleza</li>
-                        <li>Comunidad local</li>
-                        <li>Experiencias auténticas</li>
-                        <li>Atención en cada detalle</li>
+                        @foreach ($quienes['valores']->lineas() as $valor)
+                            <li>{{ $valor }}</li>
+                        @endforeach
                     </ul>
                 </article>
             </div>

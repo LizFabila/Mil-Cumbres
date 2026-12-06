@@ -7,8 +7,19 @@
 @section('contenido')
 <div class="admin-cabecera">
     <div>
-        <h1>Experiencias</h1>
-        <p>Catálogo publicado en el sitio.</p>
+        <div class="fila-titulo-enlace">
+            <h1>Experiencias</h1>
+            <button type="button" class="enlace-pildora" data-copiar-url="{{ route('experiencias.index') }}"
+                    title="Copiar enlace del catálogo completo: {{ route('experiencias.index') }}" aria-label="Copiar enlace del catálogo completo">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 7H7a5 5 0 0 0 0 10h3"/>
+                    <path d="M14 7h3a5 5 0 0 1 0 10h-3"/>
+                    <line x1="8" y1="12" x2="16" y2="12"/>
+                </svg>
+                <span>Enlace</span>
+            </button>
+        </div>
     </div>
     <a class="btn btn--primario" href="{{ route('admin.experiencias.create') }}">Nueva experiencia</a>
 </div>
@@ -47,13 +58,7 @@
                             <strong>${{ number_format($exp->precio, 2) }}</strong>
                         </div>
                     @endif
-                    @foreach ($exp->grupos as $grupo)
-                        <div style="display: flex; justify-content: flex-end; gap: 6px; align-items: baseline; margin-bottom: 4px;">
-                            <small class="texto-suave">Grupo:</small>
-                            <strong>${{ number_format($grupo->precio, 2) }}</strong>
-                        </div>
-                    @endforeach
-                    @if ((float) $exp->precio <= 0 && $exp->grupos->isEmpty())
+                    @if ((float) $exp->precio <= 0)
                         <span class="texto-suave">Por confirmar</span>
                     @endif
                 </td>
@@ -130,4 +135,41 @@
         });
     })();
 </script>
+@endpush
+
+@push('estilos')
+    <style>
+        .fila-titulo-enlace { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .enlace-pildora {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 18px; border: 1px solid var(--borde); border-radius: 999px;
+            background: #fff; color: var(--tema-texto, var(--verde-700)); font-weight: 600;
+            text-decoration: none; line-height: 1; font-family: inherit; font-size: inherit; cursor: pointer;
+        }
+        .enlace-pildora:hover { border-color: var(--verde-700); }
+    </style>
+@endpush
+
+@push('scripts')
+    <script>
+        document.querySelectorAll('[data-copiar-url]').forEach(function (boton) {
+            boton.addEventListener('click', function () {
+                var etiqueta = boton.querySelector('span');
+                var original = etiqueta.textContent;
+                var url = boton.dataset.copiarUrl;
+                if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url);
+                } else {
+                    var area = document.createElement('textarea');
+                    area.value = url;
+                    document.body.appendChild(area);
+                    area.select();
+                    document.execCommand('copy');
+                    area.remove();
+                }
+                etiqueta.textContent = 'Copiado';
+                setTimeout(function () { etiqueta.textContent = original; }, 1500);
+            });
+        });
+    </script>
 @endpush

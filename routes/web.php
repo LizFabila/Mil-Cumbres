@@ -133,6 +133,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/servicios-inicio', [Admin\ServicioInicioController::class, 'index'])->name('servicios.index');   // Imagen de las tarjetas de Servicios
     Route::put('/servicios-inicio/{servicio}', [Admin\ServicioInicioController::class, 'update'])->name('servicios.update');
     Route::put('/servicios-inicio/{servicio}/textos', [Admin\ServicioInicioController::class, 'textos'])->name('servicios.textos');
+    Route::put('/quienes-somos/{clave}', [Admin\ServicioInicioController::class, 'quienesSomos'])
+        ->whereIn('clave', ['mision', 'valores'])->name('quienes.update');
 
     // Temporadas: textos del riel naranja debajo de la barra superior (solo texto).
     Route::get('/temporadas', [Admin\TemporadaController::class, 'index'])->name('temporadas.index');
