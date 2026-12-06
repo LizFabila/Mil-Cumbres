@@ -48,7 +48,7 @@ class InicioController extends Controller
                 'estrellas' => $r[0],
                 'comentario' => $r[1],
                 'persona' => (object) ['nombre' => $r[2], 'ap' => $r[3]],
-                'asignacion' => (object) ['experiencia' => (object) ['nombre' => $r[4]]],
+                'experiencia' => (object) ['nombre' => $r[4]]
             ]);
         }
 
