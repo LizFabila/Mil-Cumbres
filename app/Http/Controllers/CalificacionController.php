@@ -40,7 +40,7 @@ class CalificacionController extends Controller
             'comentario' => ['required', 'string', 'max:1500'],
             'permite_publicar' => ['accepted'],
             'imagenes' => ['nullable', 'array', 'max:15'],
-            'imagenes.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'imagenes.*' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ], [
             'id_experiencia.required' => 'Elige la experiencia que quieres reseñar.',
             'estrellas.required' => 'Elige de 1 a 5 estrellas.',
@@ -100,7 +100,7 @@ class CalificacionController extends Controller
             mkdir($carpeta, 0755, true);
         }
 
-        foreach ($request->file('imagenes', []) as $foto) {
+        foreach (array_filter($request->file('imagenes', []) ?? []) as $foto) {
             $nombre = Str::uuid().'.'.$foto->extension();
             $foto->move($carpeta, $nombre);
             $calificacion->imagenes()->create(['ruta' => 'img/resenas/'.$nombre]);
